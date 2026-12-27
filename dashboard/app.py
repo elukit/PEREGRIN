@@ -11,8 +11,8 @@ import numpy as np
 import streamlit as st
 from src.detector import AegisDetector
 
-st.set_page_config(page_title="AEGIS-CUAS Tactical Console", layout="wide")
-st.title("AEGIS-CUAS — Counter-UAS Aerial Detection Console")
+st.set_page_config(page_title="PEREGRIN Tactical Console", layout="wide")
+st.title("PEREGRIN — Counter-UAS Aerial Detection Console")
 
 # Sidebar Controls
 st.sidebar.header("Model & Sensor Configuration")

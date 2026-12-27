@@ -93,7 +93,7 @@ class AegisDetector:
         fps = 1.0 / max(1e-6, (time.perf_counter() - t0))
         cv2.putText(
             annotated,
-            f"AEGIS-CUAS | FPS: {fps:.1f} | Targets: {len(detections)}",
+            f"PEREGRIN | FPS: {fps:.1f} | Targets: {len(detections)}",
             (12, 28),
             cv2.FONT_HERSHEY_SIMPLEX,
             0.75,
@@ -111,7 +111,7 @@ if __name__ == "__main__":
         if not ret:
             break
         out, _, _ = detector.process_frame(frame)
-        cv2.imshow("AEGIS-CUAS Tactical Feed", out)
+        cv2.imshow("PEREGRIN Tactical Feed", out)
         if cv2.waitKey(1) & 0xFF == ord("q"):
             break
     cap.release()

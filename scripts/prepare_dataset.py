@@ -2,7 +2,7 @@ import shutil
 from pathlib import Path
 from collections import Counter
 
-# Canonical AEGIS-CUAS Class Taxonomy
+# Canonical PEREGRIN Class Taxonomy
 CLASS_NAMES = ["drone", "bird", "airplane", "helicopter", "missile"]
 
 # Map DAOD subfolder names -> Canonical Class ID
