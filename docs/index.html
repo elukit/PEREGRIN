@@ -1,2223 +1,1778 @@
 <!doctype html>
-<html lang="en">
+<html lang='en'>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>
-      PEREGRIN // REV v0.2.0-alpha — Counter-UAS Tactical Dossier &amp; EO/IR
-      Console
-    </title>
-    <link rel="icon" type="image/webp" href="data:image/webp;base64,UklGRlwlAABXRUJQVlA4IFAlAAAwuwCdASqgAY8BPm0ylUckIyIhK3d5KIANiU3dzAiaskScvudldu/x399/a/2hq//af7d+lPyz+XP/G8Gux/Lq8y/Z/+J/gv8d+znzS/3XqZ/Sv/u9wf+Mfzz/Pf2L/Ifs98ZnrW/c71U/2D/RfvL7tP/K/Xf4Af371I/6T/r//t/4+2T9GHzZ//L+7vxD/s1+2n/p+Cr+sf//94tfu9M9ovjXq2cWdqXZg7NeAX4q38sBPetzwvtPRB6a+LceK/+Sad3PUhDg2JUQo7WTGiO2sCR5hFzHPUhDi78xHRrXbEmWHXjI8nTT9SztYQhwbEqIRNzVk6O7i8r17DUd2xJbGBQ+lbv3qQhwbEqIQ0pQFvuiarBMS0dSZO385aoNutV28+nmTPelX631Ct5qYDqHpV0qqW1SCQfUp27APFbdiFVXdzqrTpWO8ohu8Vhogiv26pdsssxw1RdotUWiss/LqKftjZH/lSB7Y6rRH9Lm+Ih8MnVOBAUFKL7xAo4Px/IPqdmaqP0OOKyRohkLZ5axqlbMraFrKKeg8q5RKXGIEVnj1IUFQu734yBBDa3RjQr+nEXR0vHX1PDv0pBLCG3NcvmY/jL8yM7/K4xqlgvhEcmGB2PqTThbAijtUo1v40xdV8I9KEHIATRNYXPNMxtwiVNIoM+UZSn3OXGvBY69xpenv94PSJZ1zhUZr6w/RbVkDoJJLU/RdDVJnnVTsYYmD94qkc9SBZ+YP9rr6i70imNYjBCMbs+HplMD6rIr6iz2b2/5II1iNYazpVzqFXYVPfmEx/m9DqDBwJS2vZ9VnILYXWa9eRwbP0puJUw9ACqrBFZuprBlPP/sg7VVF7WPfkuD8V/ObdXO0J1wVF1JeiL7Q1OoZe2qQ0zeJyrWqHgKJVroKt+//FZyIgOehTRw/UUXMjsa3feXQF4C/kSQkl2dFoAO4Yq5ZMSiJRWsDhZ3sbmtkAJ+5VMqIZFJ3EFGx3hI2m4lrjf66rZ+VPQd/a7YkhU3IJcJKUmq8xjk8kZd9m96Ot62PrZWQ+UxBlMMKrtS46l2KrWU0NkaWylykz2QemGDuwsNSFzv1ErSd4CtnU1W1gRXWJaBbvwuEeNCMPFKG57VHRd7QH21WHDYT+aGB9+9Zdd3qxpXzXH4iQ4Di8g0gdawe7qKuGqD0FDWkCVtYXvbAljChIOpp7zfdsJBHf9khv3v/LeywYa7VniESrr0bpwZddy/aJ39Rz9MJcnqb3GhLHvr7p3Fs4GczMwzm2DHOfnfFDSr1bo4sR2LqeMSiA/5vkCytxvmqZXJD9WPvnRmN/cNU6+WqtSclZjoA4uQHQih0UknUMWEhiLZwjzi+0pckyFcMIo/AGNoJKlqeI8PLiU+DV66/p4PP0K0p6N6IMR3gv5DnXKseR13aDIkmm31mvtrZJNuPDbYHjhnHO+FuAkZYu3USnLENK3js6iFHanxAz+IrCQXG74hEVb77ymoz//0qvnBt0V+351wUSb8f/aGztqddHxmAnYzJcY/LF/gYbjIkWb2XEuQ7Xx8gupPnoz3QFyIiEODTj7UHf/5VdeuMj//kgnjbAt52zRU2cNQlCMuAdg37b3gT/K+OLFFYTeGFWzO6UREOCZ6qn/xE8/+SO2Et1o1/m25dH54ieZ1SlsnnSXwO3px9U+GG88pYo8sMaWi832BZ3IQzkl6cCTuuxqZMoDuPzdtduVi8PqktEMMihDg2KQSOUnK96GnbQZb79GwpnGp2UbwONef6xuOvspRT9TMEPVSg1Rsh7mOVH/z16sP7xozIsPRQ0tAxrJ7cg0l1I56kIdJGk04UCTITgG/RFSq6E+GE3YWpQ/K4qP9HJ+D+LYW+n1eTz1IQ4NiVEJKt2wVIwDM47H90851NLOo6j0ZJsfhadncp+z33rxetQmRhd//1Hfq9GEVI4NiEdqlarYjadwHeoTAFKoD7KreiFHapW0RAc9SEHjyGvAsW/tEBz1IQ4NiVEKO1Stopm1StoiA5tAA/vxecRRbuW8WlCRtO81dHTtTcTjmY8EdzmAMpzvMNazU/U1ReYCcTj7IYVHbClVbEKgBC9HxuRLCJTcdCwMHQAQ1X2qEphRWx1V3r1UJzMtHGvzLRM3WThU3FdUFIABEPmTbsGdchj57y3TQIQtW76758MpBu6wjNE7een2GYBZMDhlSYt2iGDSyrDlOR2FJdSbE/EDxiIa21kmEXSAHPP935iBP/yac7bgnC5U9baRT3eosED+MrZSu0J+bRgFL1i8jRAO80Q0YBm6oI6z0/geD+wZIjfLBJaxGw+LDbU2PikdgwlUItYN9vpZAwi5sXGCTo45gQGObNDFNHdHBBziTJwHmYmsCtSnWe8mgobZJmvW7sh/wFgVA68ivqByvDdGlTlRYrODqa/Vn7jnFGHGy4Vizycx4MXAOWE9xPrzA7C5k77cPLvnWCA5N+BuIkmLFaRxqEWtRffw3w+egoPRZBBqhnfcm/LKG9dQ73wrca4zHmcnMLHaVLhmKxy66HHv/MavLb24w7rNohEjHDEtMh/aoP0ohbJiRf5+QY5pXDxorpoJ8yL/T9NUVFy+morIcfPnvffKXYUuaFUmxkFGWHOuE0Z/SVglYqlMw41K70FB4mfNi6iV7iGaEQtyHXolJIDDg5yzI43Lb/DpwXMO23P/BUqMKUc2i75uY9ZZL306F0XoOuyMbNcibuT+5m9iy2wkpDKblAjoszHoyaanRdRysfnHOTrrHrGNKgcoKIu13o9nfKNUCVbUYOhrVClFTTOSzYHJ+j2gL7Mp5jBwobHlWOHm8bkMjvxyIVgqgfPQ2G7rU3otwwFwPCgn6/Amm10pu1Wa+ZrQO1RRavWk5/rbYTg+QTuAm5S39P3sW64RTnC7oNVeB9Z/1t4Knck/UQdlti/4K6/r+OuFqTfE/8XAQwfljnKZfs+VzH5mxxObM6OQhrhpcxJqzBS2aFt9JzI3zU3pul57c/efG5odtKNXkl1oR+82PHumgg5sge9krbklKMP43Nv45Tsbiem40eWwyaOR7oOp4jI2NU9nakc3MM+Iar1eJJX3a0qXFf3RlaZARUVDTFjFW2Fw2YEHP97pC0/tDNp9i62+7daSTgOj11fOac3zFZBQ+19P6vjq4pxBYq3HcwOT1UvpKChkirje+NENouA3er7O4+4/v3psrZguB+wYcNegzPMChD62fYeUNlRkvPSLMR9Z/YE0C42b1ss7qbUMwCDXVXI2SNQFZwXvaPEFaqGnFPXOSzV70gcWMYWrrUvut4Xe+s4MdYqu3LfEY/+N3Nvio3rHahi0+IaqJV9ytQKgpDygXpI+ziNlUB1DCjQuQ4ktoJ/3RNX8oRU8gi+ULk2V3xUfobPhARCwdCo/uW80667hPwamhqG6cROuR4AZKKLWrsgv8SsNLVOv3LAI/cRd6OR8Ci/lBNyhsD8NKBuuLX51hkqdYXad5hTRRPNwBectJb1d6AtD88f+K9lgDDVUoSBPxCN0IIRZKTPqwOUFVRFaRkcWZ+QQZdMSgvyhoXi+LA226cPYu9IKyM2TnyHS7NQ7Uf50LGBNdsEe5pl0ltkvRiCTpi44qG8JW/sm5n8Wj73b0687w59X3EhU4gJT9ejVkTRod0CRHb3l8XhpXQ2aSnhg0qQwlWdaH+U9ERda8WcjrrFXQvFyv8OEcX29qHZpkDZLlxiTNLWd+IrqJyqBME4ByuWQ/7JMPBMaP8hpGpYpwU/DIDaQa9u0h05WrUMv5TBjepBeWzFBPvQH4OauHbtiLs99H2XmdtC+u1LmfyyZteigi2HyN9IcEq8gUtYOLqqjVnitON8NU7V7y7ryvy1OowSmZ3nFd7i83viRBO4c1iEP/gxkdz63W0sOnKCwzChswMrwiJIfkCcO98lazZszhZi5bgPpjDR5+54yKY2W1cISanyyDJIOAYkfqpa2t48D0s9xyBrv7f3SK2+wLpAeQUHpzzdMf/F741qa+Jdc9AuRhcO42pqJrMZkKZH0n/EtmyQHkWpNfznBleiJx9Q5cYah7mK76WOcZSP3/9xKAtRYZKE3m9EqtZJMCtaLqg/SrbFo7wwP3e1qegIaKrcYGCDqMRPbFF776TByA5AWwBDqEdOt3Ebg+9RAPZrAFIk1VrNAAC4BZzYlogdPxPXZPEct7VgYB5mVeMBk0QH74r5GJxMQdX8Noh5m8NzBk4oEGjwcdh15DCjLrjJkv84OVFTtHndaKdGz/ufnbB9Y+BIjNfOxwEVQNP1JilB2i9WDPPxhvwyWx3FVyUzAVrBdGy4+nVEmCaaiZWeS2LDjyXB+mkZeLqGPjRDmb2VhZdJFdvXx/oQZSy9u2PAdfy09pVnkEENZNhGl593+x5L6RrB8wAg/jAu1n0s8ZEYIvp+dMinaIJlrq1CdToEpkJ1EBFB9tv/LDuXGDepXhpZ/lx1O2DLMZMUM0WTDT17Uxnmgz8RRShzIyp2yOIjUsZazEK1KaCT9j0T8iewG3k1ZucoqN+QThzNBsuqWwJUXE8ZJtFQ4jQuRd7hAceb1+HzLI0++pHHzgL+joOpUcRJVANY4CSIi1XoQzzVZtR3GuzDoDl641c7GphFhfHqeR8QBb+RQD8onWAF+Mb2jAHnPBlYdbOaurUre51p/eO6rxBawxOebltY6LyQkaP09KXwlLV4xE+oLnNtrR/9aa5aXZCY5VzvYEGp++Q8TyYHj7fon4AFH0IIQmLe3JYz/QOKn8ENOZYpSs7TTVrP6Ry1DoXiYx+xgsAAH6YXOBVLLTYFnKr9WGlXVpOChJrsrqzti+cPmmN6xWTbxBHMzIYvg3wp97S11ebYZtcbDhf0P9ErphXmhtbnkh61iRtqOxN/9Wy1ZL0rFkv8nXTMBb5EAuRgp/YRmQ/Od5YXCWdg29BLRIPtF9o53UwxmHYR0AvBJHAQC4Dh0gnHvX1tQWHP54NgooqVF32s8OLDM6sx8ZHtsTwZLqr1DKR+gfvvAqTlCSXG1ZjBLqg6zcw0VQU9iujYk73BoM6oW+BQg6XJOMs9UVAT/aTWjThsaVvK34S1lwmiP7D2HQ/sST4Q5TSQIOE1P+5WDan07NBYiQ91L+UxbnxsqnWPf5igdE50SczaMJiFoxvq/C41r0qA2r8kv+7f3u6jHqp1f54cHdFfKwRqsUFl7gONJrzs1RS1PCGgekxtCoo8rdNOUvMULx0jN/B1FvtNolKr2oHopLMRInCz9GkHtPQtFlIYavnZFGjiw4bhmlIxqDh0zOE4bcYtAKunUg5ndegNg/SU/mUGzGsfI9GPUfb1Mu4b1v9xkDKlOtnNmoYiNoq/eJbWuNF8Yhlo5xQnnBswKWwn7Yg/4MIfuRAM43yRDhg60efIHM9rO153oNt+xfgxJ9ylZsxa+zlfHnfrl92x4M6cCjf1BkEntfuNZJz66TBUzmrkzDaL0Cij0n3Ebd9Xvyz+SH8S26tWhB5+/VADLkv+npjKE6kefB5O+aULlW6H5CGaSASz9FYmAqKw0nmyDNXA4j5X0OzkSnk1onB8cDSxtZACiEal6ZpIKvUi42tN+frDJSrHbshxNjRh4fqTEQk12FbN2zqYQ4MSVHCnea67crSRDYSsE4TrdWTK9v9E1m06AYGk2P5s2ZP1y+3Rlto/rbsvQF8PbIuC1qKZNT+V2VZcEmkQ2vBmVlfaFBoXJX1lZniqIAGD3okyYKSRkajdZhtEcwwPAwWfA7uRrTjTStMs8S+siwypc80Wpo/au3lDOK/crydLJ92xa9rgw4jLYzuIp/7Edj+Vhw2HQtU5+9X/UceWjiqoIkq+JMNJTyGr/LdhpIz9xqZQDsHBq1mrY7AyU/NJ0TYvprPLBTPbSeQFjzCSuY/4VNBNczeF4HjNDsdRhhDVEASFLapJ63FbiqOgRj45woY2nVP6usDc7K2QGujYhTYq61QrYZ4ZJks9HPjLJH46JLucsS/aUqjFWqr8FbhVnpx+0yH84oUR5zxViAqI/kVDyx84UrXz4r2z5d6jUhpjlC8DlG4gs0u/yufDJf1THsFzPbbAKKGd5n7TrKSHIamxr9KWieFnwK+l1Re/x3M98VAlNF3WjKwtEpTzHvfpgZGZFqA2tKRkuNxgAiuJ5pqXfPrjdfVve0d4w0CPF039X9Ysgsi5Y5Dg5hqf2DfosePz3K8mA2Si9PhPWQ16nIKTve9UUwA3xJFS3XxfnpV0cxp2kB1J3YQwf+0RM7nf3N8urgC8MLkNLyUlwm/9riGB40louONjXAeQHfZNj5LW+K5ftcen8OGsj6E7dCPqOA+5kKCsg11vWq2gznJb312j+4kcl8RN5cihDKMrAqae9TWMTJ6ufQFYn9ZPIrpCbSDIVMucag2yoRKITxTKBObqqn1dTMnma60oHlwkevEOyFAska4jG8B2Q4idD2jElRtF8gO/ne1Wx2QIMnR/lzaxlM/gNipDY4AL2vZ9ZKULFlViTAP3vBNf+0Sb0x0Yu8fqW7nempSo21LWZ12jAUMPtDVeh+tJ0SoQbudLQEwVr4jkhrJjfb4QFGKQSn5eh/uzNfDfaI/+TT1Q5CM4uIg9FLjW13mjcKgmrS3IfFqg2IBVMP6qOcC3p4Zzl//szShsWSA0nzTJZ/x98XjDGMIpP2l5cH+bvK5YrTSxtPk/SwOqpjXzkBBIDZHhigtt6z2wCjSz00tf+uLy2MWAyRoLeJo/yA2tYnX9eiC18IFL6g8W2nIAQx8U5f1Bu2NCUH9t8RZxNLg0vYwdew/B/yON5DKvMo8f6I/VyW/hHsDz4hXKz0SRG7m8WGM5tzMbZKK1QS8s6RNixM0PosnBTKfk5rbSsVZk/j4F16ZZ+UPRiLA+B/73uqfTeog1IZ6yy5gG68zLdqzefnse5t4AZm6UpP9yXBpy76puT6GmX4k8p6CPYnHpf3G69OySmlNcoA6t+gGsUyd33bi98W4VtiUPuhiBMRxiNkEeJP+HPiA0Wvdaw029QQO7Sv/mDqzYS5Ti0eTCP54KqkQouhoaxHq1r+ylZIIn+xjiUJXEol2zN52v0Jfp3O2yfJJd+hablNUzmzzTYDFfmrshbfSfJMA8sfRmcL9TEi/tYdLOyXhaRhuCkEGFZ2Efwuqk0bn0Mpn0esEyDWOHLuJ4J7oeevZxGohZC2DqMngDZzcg1CJiaeqcTV5MUlPqdgttCChthutQVip/wJuXLkunyioXsuXQLgofloQER2j88iX6cUU0kp2rqzeeN+2IQOeP8cx4H5rBNZyYQ/3ZyPwO9vVRvmDwuGNkgcVifYzppcJBAtbSLc1Tgyg3AwG+zicov0P+J4AMIeJgLYTZL/GWDJuLSVKEaXpwxp2HFwB1AYYWNBdZnfVCqvY47pja+evhW5w4nRwvhDf0XWz+EwIXa988YlJj/KlHt20LVrgG+CfT4608ucNWlRi8dZ3UUrUw3HNd1xQ2JXLtSSsEacTT3wf0qejdG/AEjVz3tp0zFkANPX8+oE3YR05I2KbPijjCXMZIbEYBZyyGhGyJToCgSkkEOlkjYND5aLE5wox/w65V+qVMoCQiJY87DiA/0jyJYUU1xtbYqsIN5OGd8B0HglOhhlj4nmyEeTUZFLnWUiYiJNdSWp+V9JcN/112LcDR+J43l7GlU6bXPi8N+7GuUKTl2qPOWKMlWzol7x4bcfzqC39HQNIxy+aj81TVhLElIv5kLkRDseLJ6lsypI93jb83h5r3LCZBY3sHfwmqNYHlMF20d/qsvIus1ztCP/or2xnsc6OgtAWCov1NArbHZVf+OytwDote1qA0LQqgwIVR/gU7p8NXpXVI4BwbZBDAU5/AGyWr4HeJAKlDDmNx5gtgqtRclS4TDZThfE1+tI+ovM1z9vZGliidUYn34iN0GTfQaUjPKJrxvokfrEkWZeS5fJSmFmMfPjflKgIQPT4484OT5+lSe1KwlYG7wR6UggHkBvO2sKHcXgPRjIpJEKa4BfuedYkjswLb6rOCU7tsoMoxaDXTP01zpmMf5npba7ab7SVy+nECjttAmKhW8uBKzfWyQ6frdiAaFYUSWrSt668uT4xU9uMLofLoUDQ4BYRhyfHigzzAVMPiWdmtDGwG8z+ZrsX8Bhcp+gsAQHwdUCiQJo9JDGK66k4YQoQ0Lg1Ik8cCS/1TI17R67f6lqC4fPPGXExfqWdh6YXy9w0xCOep81EfsRRIYhOijf6hykWhhBhDqeeMupeZx1el/ZUAMAZrlg7fJ4uGSPa8xil7JgccaeyDQb8AaL2t6J2QdLT5JzUeMTDDaNlzMLiNYn2QhG1Y8ZDCyNtAYzsCOjvxS0UmTquzPBvNQ4LgZl4oEFbiRo/2IX0cs3eC7Bf91g6wPLTP8FIVbe2q8NSk49IPgFE0Rh+s+fAvBHM22JzFodR2F33kGxFiRvExL/CMNkXBX5sT6sAotADIhMqCkhYLMFTS/EoT2Uz7w4A5x1AHIiyq6jVQEh/P590VOG6CcUzUrMor6ABYIBNhxr6IZJ81Os2WyLI5+skbsxqRkXVNxthMNNz1/t+KL/qOVcHBfELaT/KH5XvhO7L85ucWTVzli0vjJ9aSsXiEnekPsIM/hH7u4hz64CD8MHgzQCdNROA7RUVO9QtTBPSO3j3gGEwNocvJqRB9Wkiod40CEHRnYdmxYzYka/pOy56La0LHcvyf+NjSAaBmknFJS0WQ/F6bRAaRx91ljH8bOX3Sge98al6dY1bWd7DU9vcLEybcIz7IO0hb9phkYoctn9KQsQPrbmMdTJkm33XaltcKFwVpkRxEUlH0UobI1zGUp+Nt+Yx9Mjo78mKwvzQms/vdPucgSOjA3SI/i1pMrDDA0uFyxzqKbdrYSKoNxjis5rjUGn6Da7L21xLyIbnbdw2MwEAjHg32FgPmi/Z8Bb8jlH3ZpLlyAa1pLaFqCS+vVlZ9rTcSSoPya7TkAo1h+zT6RWUlGOeAq/yeeYg2P+QGW8ppFZtiuI0omCZSwP2JFy4WnsWICZXsrTFumUOXwHoDV3STLuOx7O0dQ9AEa0GzwmNTskFYH3Q3Bihns9CAkhA8VRzFE/xoaxcFsdLBY9Mv+AAPl9TcqmSW0T2Rv57YHmnVMNWvA+mH5Z8aFjHJOpogByn4vGdOdomZhqgkho8FHTV/fpwDAJK2BYdGmHUouhcQkmTXq2WwIhEJmaIvZcXBpyNU/XosKC4WlIDsHDd5EWoDGuwIT9wQLl3kaonIZyf0xJzJVp+BXL5W7y/SgEje3IyMt2p4LeTugonlPX2tesBvdh4GDJzua9cVGX2a4yo5Ft7SIoq0t07XgD0u83T8KBeDwbjaSToh2ykyf+aPf3MWjkH/QjjYasVb16hXn+aoHWHltfBQzsp+J/yqR9H+0afECLE9DyObx+BrKIYf8tbPCxqt1xUwRI8RgfFudCPVwGXG3FJtuMYbFTkA7U3KAqn2IYiWw/G17dPdpOr/8oQc50AJmp+1N1Y4QlK06Sxnm3uu0Ho0kuS1iM5OG3BR9T/XsPbsIDlQaTS4XtmnJQnIa5suufEUzj7GdwNIzs1+QKle4sk3Qau/chPH61PbsAad/hdrC1+/FwCGla076Jnsgf3m5wXaGjBnYcNtwQM8vJ0G6xVMHuTlzFICr8E3+tfq2QO6wSn3PydPl6xcTlbI0YWCno4Nw6fJ8cnRs3P/KcRbgEWvSnbb85clH8Ub4Gs9TKpdAnPuq+bhChHU+qzWJbjmcYstRdZilMz1ENYx1LFFe52HyGBidjTxqMFXGi0bMfLqXdQ75WyRhZhON3YEvaQItrM50eVxgilQfisglq0eTqu1kLzrXfKR2EXR7jckCcKR1wNXzdsWMR5PnhNVElZ9TgypR23MMIXDKglTUacXWhi2Xv+AaHGWuQegNyQ4I3Z2AlMZFgbDSvzFdQQgrmb8I7lZZ6snboRd+KP10OAHAVKJX52XEQl7kAa4A51ohrdGoGDzGSIX0wlaA86pJVs0lrX81jwk4HuFxMTBw6R+NwPEYp7z9FljKROSPE7d+Zpl4IHT6ZLilvlNIyW3OZl37jKL0CW6H8ZcqQDPMhHxM4XpdftO5Ycf/I4jy5hrVW6O6hlyqMLUEg1OauQQX73rsYgqp/aqmg026YNV1SL5rVFFNVF9fd54o2nC0ePrD81+ejvI0T2mBskIhZQN0oFt8uG0dVyQkET4OoST6RZ+knYfJ5v2t7jx4bjth1xLadd6IWvm7bW6hO86pKZB+LbrobO8mlRQ7Su2+/7UFhfRUZCJ1Ts8p2ZmJdb/bgPm1Z4oTYpnYsYMuLrx/MsfjZR/ClMjmrFSN9qYm4pXY1uPtREp8rqcFqLZ8m9Omzy4m/gouEKEcsJMelDh8SqAArQarF0tXsdTi5D5OOC/blIbrRupClBvcCudFF83BLSUqDvPp1Zemp66HDz3SxhsHZoxMCfIDOejTI4B8+E8b8W3fjWm616hA4Jvow4/Tx84dZCQoriA24wfxxmX38QA42OZrCU7QnkgfQzNxxjtbx5OsLC7Iz72ZnY/yVZglsaQ7z25pVY3GC25nb31OSlm0uGHAgJBjS/GlzBwLkmzCkiyfRktnrp33agAXzhyNj6CG+v3/DTRjzPJb43tGMqf1peCCGn48Xwqj2IgmGVyeUKbBB/4DITdMccvAtkNADDZATJlJTFnVkuCojR0swviZwBxToXqxzMfrmQNB8r4IFr3J1C+m1NBrucpl3xDnu3hTyn0bL7SO+X/Dh9Zg2f31hHTlsflsevumJz452ZKQ2iwInLyqCw+99rtLjDr6igNKIpPq+xqh6KUFs5aeekabZfZaAQckvqjcPcdgi+UISmtvSs7fp8y0bQFKEtt3keUvSnypfrUcxaO2gqUdFzteS1K2t6scrTgtbFs2aE65zZDZPjgh/yMWkgnH80RoX+jku3jp2hUgjRn7tl8U4DzaZwFePv3epyG3K9F4/hqDkWSOqL9oYycI/fxNdVOEa/FA2uAw0YzcqH3blqwVCtx5t46Sv7Hnyi3nuVTUsCol3ffVlV6skMWiqqQ1i7oGqXPROCJNBfYugcIyXospucGRftev/2fLOPhirECxbpFxYnEJu9Tn3Ce8Evaca1H9GtLT1Y/9JbzRLNJFqHyQ+DTjDVD2t6HHp6GQ46aSlFU7LO/HRKuTEAd8G2WyCTfL3KWIyazhkDCEMHcoHKnjvHWUYtB6lo7Tj1YAt0HkFwel7OYVfTIV6pD22zonEWuH109PzwgEJi5Un4LRW8A/aC1omjtX/NiH+58qlQSuVl3zRDWUCoqQnbyQ6K9raqSwsy+pi/LwXlHTQwu862mUuY8Vrb1gBo/abtHN48xen02382JU36WcHxb0410OvtfpCAAAfW+VRLExXtoZbPDUXhVhFnzIcOiTbpNkI7KrHSaSfeW888vLs2T8xeByJbQufP64sKHc7xhuxXiAlXhJPlqMeyms1LHQyel3cF+7i++5YzpPqQTfq7vgAsmDANgC5gBtRZwXd7PFAzucxNaMeJyjgltX0oLkTvDyIsXZL+HnQ0/FgWRw+3gl7QBULA7x7yBFnEjPwNCqa7CoOxPw5dEjkv6mPRv7K+Wf7CWxem1r0tvRJt/15gy0G1WmvfxGC05kRfNtUToJwXfi+1QqkW0dbRIUNV4hmWlXdsBMJ+i6GugiUeRE8znI2dkC0ZfBEIiZLGkML3ng//Cn/YTvduxAGeN5KYMR2POHZceMKEmp7sXi59nOQLKUim+v4b+On/lX8rKGXoL0dH01KWni0XAXnrUafo7AWoLeS6LCsZkvXb2gqZYAABDgScBv3ta+SrC56/k1bSNINl3oHZ8GWmAXXYDZlcRh/f7GjIRdEBoxbIAxP+x3CvAxlLUimGwNTWSisClqERLG6I4XcWWeTjUJQ7sviOMpzRuf554Ui6gqCbE8rRcMJSiRKUcnGX7mRYduuGKByxbL3SivTq5NyIoTUhHhTPYIdGzdn084hDWEpaZxN1ZrK5OA3+aZ/BmjRiZKX1wl253YAyfwH/H6RlVLSx0tlHpy+uvRf9yK7GVdLNAXozfVvOODQpDU/YYA7ZW2DjmsEQHK4IXg23blrcjkyGkjabShFywFLspmjRejUKRLVpOQKu8ubCgAe+A2ARAMl42jfb8flbfh5u+ABHLfKe1F+xbSqNeUwqvrdFvNAa+MupB1HNDZ+5tJevtSN18Qt0aWt/LWUt0Iatk0d1vR0AtsCLo0KsfxoI/znTXg41uMEglimwSykyjrBjJsn4TZF7IsrFO2Rg8pb+NDdRd/WldEU98PznSoDNYZUn1azMw0vrG00pGWHiDgEtAHEmavW838hI/MtsuEub0nTPsseVeZf0oARmWe9nd8y945EZS2jgK/u2ryyLVOa0/5gq3WSmH21d2++Y3vpA//YjZlmS+QpnojXAfDWQMzH7b+pDO1lrFW7smz5QRHP6COrARPxr9wjyfXtDrf6abeQsNC5enlbRq+My+fQDQSm69WETRwWM55t7ceT3lvCVLmfqZ/BKut3sToEV1gCWgBgAHCtqQXcRQKhiqEYThBPBiuVREMrBLNDwllztxFtEQYIL9aMkktYjKxH086MPM/rp0UKQLAkGHBgnjJKgrz8PcEkP971wvPzEwJpGEEXzClUJGFw1iVGaOWFNFQ/AMAAAiheYZRRLW0ak/ZfguXFn0e38kvJObtWr/1qqUw0RbsAAAAAAAAAFkeAAAA=" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <meta charset='UTF-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>PEREGRIN // Counter-UAS Optical Detection &amp; Threat Triage</title>
+    <meta name='description' content='PEREGRIN is an offline counter-UAS stack: a YOLO26n detector at 960px, ByteTrack track IDs, a five-level threat triage map and a local Streamlit console.' />
+    <meta name='theme-color' content='#0e110f' />
+    <link rel='icon' href='favicon.ico' sizes='any' />
+    <link rel='icon' type='image/png' href='favicon-32x32.png' sizes='32x32' />
+    <link rel='apple-touch-icon' href='apple-touch-icon.png' />
+    <link rel='preconnect' href='https://fonts.googleapis.com' />
+    <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
+    <link href='https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap' rel='stylesheet' />
     <style>
-      /* ==========================================================================
-       MIL-STD / NATO STANAG TACTICAL SURFACE TOKENS
-       ========================================================================== */
+      /* PEREGRIN field terminal — tokens shared with dashboard/app.py */
       :root {
         --bg-base: #0e110f;
         --bg-surface: #161b18;
         --bg-elevated: #1e2521;
         --bg-inset: #0a0d0b;
-
-        --border-hairline: #2c3530;
-        --border-active: #4c5c53;
-
-        --amber-primary: #e09f3e;
-        --amber-muted: rgba(224, 159, 62, 0.14);
-        --emerald-nominal: #38a169;
-        --emerald-muted: rgba(56, 161, 105, 0.14);
-        --crimson-hostile: #d64545;
-        --crimson-muted: rgba(214, 69, 69, 0.15);
-        --slate-info: #7fa693;
-
-        --text-primary: #e4e7e5;
-        --text-secondary: #9aa59f;
-        --text-muted: #65726b;
-
-        --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
-        --font-body:
-          "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI",
-          sans-serif;
-        --font-mono:
-          "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
-          monospace;
-
-        --radius-sharp: 3px;
+        --line: #2c3530;
+        --line-2: #4c5c53;
+        --amber: #e09f3e;
+        --amber-m: rgba(224, 159, 62, 0.14);
+        --emerald: #38a169;
+        --emerald-m: rgba(56, 161, 105, 0.14);
+        --crimson: #d64545;
+        --slate: #7fa693;
+        --tx: #e4e7e5;
+        --tx-2: #9aa59f;
+        --tx-3: #65726b;
+        --f-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+        --f-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        --f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --r: 3px;
       }
 
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
       html {
         scroll-behavior: smooth;
-        background-color: var(--bg-base);
-        color: var(--text-primary);
-        font-family: var(--font-body);
+        scroll-padding-top: 84px;
+        background: var(--bg-base);
+        color: var(--tx);
+        font-family: var(--f-body);
         font-size: 16px;
         line-height: 1.55;
+        -webkit-text-size-adjust: 100%;
       }
 
       body {
         background-color: var(--bg-base);
-        min-height: 100vh;
+        background-image:
+          radial-gradient(circle at 10% -8%, rgba(224, 159, 62, 0.1), transparent 44%),
+          radial-gradient(circle at 90% 2%, rgba(56, 161, 105, 0.08), transparent 40%);
+        background-attachment: fixed;
         overflow-x: hidden;
       }
 
-      a {
-        color: var(--amber-primary);
-        text-decoration: none;
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(127, 166, 147, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(127, 166, 147, 0.04) 1px, transparent 1px);
+        background-size: 52px 52px;
+        -webkit-mask-image: radial-gradient(circle at 50% 10%, #000 20%, transparent 76%);
+        mask-image: radial-gradient(circle at 50% 10%, #000 20%, transparent 76%);
       }
 
-      a:hover {
-        text-decoration: underline;
+      ::selection { background: var(--amber); color: var(--bg-inset); }
+      :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      a { color: var(--amber); text-decoration: none; }
+      a:hover { color: var(--tx); }
+      code { font-family: var(--f-mono); }
+
+      .sr-only {
+        position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden;
+        clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
       }
 
-      .container {
-        width: 100%;
-        max-width: 1320px;
-        margin: 0 auto;
-        padding: 0 1.25rem;
+      .wrap { position: relative; z-index: 1; width: min(1280px, 100% - 2.6rem); margin-inline: auto; }
+
+      .dot {
+        width: 6px; height: 6px; border-radius: 50%; background: var(--emerald);
+        flex: 0 0 auto; animation: pulse 2.4s infinite;
+      }
+      @keyframes pulse {
+        0% { box-shadow: 0 0 0 0 rgba(56, 161, 105, 0.55); }
+        70% { box-shadow: 0 0 0 7px rgba(56, 161, 105, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(56, 161, 105, 0); }
       }
 
-      /* ==========================================================================
-       1. TOP COMMAND BAR
-       ========================================================================== */
-      .command-bar {
-        position: sticky;
-        top: 0;
-        z-index: 40;
-        background-color: var(--bg-surface);
-        border-bottom: 1px solid var(--border-hairline);
+      /* ------------------------------------------------------------------ nav */
+      .cmdbar {
+        position: sticky; top: 0; z-index: 40;
+        border-bottom: 1px solid var(--line);
+        background: rgba(14, 17, 15, 0.9);
+        -webkit-backdrop-filter: blur(12px);
+        backdrop-filter: blur(12px);
+      }
+      .cmdbar-inner { display: flex; align-items: center; gap: 1rem; min-height: 60px; }
+      .brand { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--tx); flex: 0 0 auto; }
+      .brand img { display: block; width: 34px; height: 34px; flex: 0 0 auto; filter: drop-shadow(0 0 9px rgba(236, 41, 51, 0.28)); }
+      .brand-name { font-family: var(--f-display); font-size: 1.35rem; font-weight: 800; letter-spacing: 0.14em; line-height: 1; }
+      .brand-rev {
+        font-family: var(--f-mono); font-size: 0.58rem; letter-spacing: 0.1em; color: var(--tx-3);
+        border: 1px solid var(--line); border-radius: 2px; padding: 0.15rem 0.35rem;
+      }
+      .nav { display: flex; align-items: center; gap: 0.15rem; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
+      .nav::-webkit-scrollbar { display: none; }
+      .nav a {
+        font-family: var(--f-mono); font-size: 0.67rem; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--tx-2); padding: 0.5rem 0.6rem; border-radius: 2px; white-space: nowrap;
+        transition: color 0.15s ease, background 0.15s ease;
+      }
+      .nav a:hover { color: var(--tx); background: var(--bg-elevated); }
+      .nav a.active { color: var(--amber); background: var(--amber-m); }
+      .nav a.nav-ext { color: var(--slate); }
+      .sys-pill {
+        display: inline-flex; align-items: center; gap: 0.45rem; flex: 0 0 auto;
+        font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.12em; color: var(--tx-2);
+        border: 1px solid var(--line); border-left: 2px solid var(--emerald); border-radius: 2px; padding: 0.35rem 0.55rem;
       }
 
-      .command-bar-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 54px;
-        gap: 1rem;
-        padding: 0.4rem 0;
+      /* ----------------------------------------------------------------- hero */
+      .hero { padding: clamp(2.4rem, 5.5vw, 4.4rem) 0 2.4rem; }
+      .hero-grid {
+        display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(290px, 0.85fr);
+        gap: clamp(1.5rem, 4vw, 3rem); align-items: start;
       }
-
-      .sys-id {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        font-family: var(--font-mono);
-        font-size: 0.82rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        color: var(--text-primary);
-        text-decoration: none !important;
+      .eyebrow {
+        display: flex; align-items: center; gap: 0.6rem;
+        font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber);
       }
-
-      .sys-reticle {
-        width: 40px;
-        height: 40px;
-        border: 1px solid var(--crimson-hostile);
-        border-radius: var(--radius-sharp);
-        background: #0a0c0b;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        flex-shrink: 0;
+      .eyebrow::before { content: ''; width: 26px; height: 1px; background: var(--amber); }
+      h1 {
+        font-family: var(--f-display); font-weight: 800; font-size: clamp(2.4rem, 5.4vw, 4rem);
+        line-height: 0.95; text-transform: uppercase; margin-top: 0.95rem;
       }
-
-      .sys-reticle img {
-        width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: block;
-      }
-
-      .sys-status-readout {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.73rem;
-        color: var(--emerald-nominal);
-        background: var(--bg-inset);
-        border: 1px solid var(--border-hairline);
-        padding: 0.25rem 0.6rem;
-        border-radius: var(--radius-sharp);
-      }
-
-      .status-led {
-        width: 7px;
-        height: 7px;
-        border-radius: 1px;
-        background-color: var(--emerald-nominal);
-      }
-
-      .cmd-nav {
-        display: flex;
-        align-items: center;
-        gap: 1.25rem;
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-      }
-
-      .cmd-nav a {
-        color: var(--text-secondary);
-        padding: 0.35rem 0;
-        border-bottom: 2px solid transparent;
-      }
-
-      .cmd-nav a:hover {
-        color: var(--text-primary);
-        border-bottom-color: var(--amber-primary);
-        text-decoration: none;
-      }
+      h1 .h1-dim { display: block; color: var(--tx-3); font-size: 0.6em; letter-spacing: 0.02em; }
+      .lead { max-width: 62ch; margin-top: 1.1rem; color: var(--tx-2); font-size: 1rem; }
+      .lead strong { color: var(--tx); font-weight: 600; }
+      .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.5rem; }
 
       .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.45rem;
-        min-height: 36px;
-        padding: 0.45rem 0.85rem;
-        font-family: var(--font-mono);
-        font-size: 0.76rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        border-radius: var(--radius-sharp);
-        border: 1px solid var(--border-active);
-        background-color: var(--bg-elevated);
-        color: var(--text-primary);
-        cursor: pointer;
-        transition:
-          background-color 0.12s ease,
-          border-color 0.12s ease;
-        text-decoration: none !important;
+        display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+        font-family: var(--f-mono); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+        padding: 0.68rem 1rem; border-radius: var(--r); border: 1px solid var(--line);
+        background: var(--bg-surface); color: var(--tx); cursor: pointer;
+        transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      }
+      .btn:hover { border-color: var(--line-2); background: var(--bg-elevated); color: var(--tx); }
+      .btn:active { transform: translateY(1px); }
+      .btn-amber { background: var(--amber); border-color: var(--amber); color: #14100a; }
+      .btn-amber:hover { background: #f0b154; border-color: #f0b154; color: #14100a; }
+      .btn-ghost { background: transparent; }
+
+      .spec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.55rem; margin-top: 1.9rem; }
+      .spec {
+        border: 1px solid var(--line); border-top: 2px solid var(--line-2); border-radius: var(--r);
+        background: var(--bg-surface); padding: 0.6rem 0.65rem;
+      }
+      .spec-k { font-family: var(--f-mono); font-size: 0.54rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--tx-3); }
+      .spec-v { font-family: var(--f-mono); font-size: 0.82rem; font-weight: 600; margin-top: 0.25rem; }
+      .spec-s { font-family: var(--f-mono); font-size: 0.56rem; color: var(--tx-3); margin-top: 0.18rem; line-height: 1.4; }
+
+      .syscard { border: 1px solid var(--line); border-radius: var(--r); background: linear-gradient(180deg, var(--bg-surface), var(--bg-inset)); overflow: hidden; }
+      .syscard-head {
+        display: flex; align-items: center; gap: 0.5rem;
+        font-family: var(--f-mono); font-size: 0.58rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx-2);
+        padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--line); background: var(--bg-surface);
+      }
+      .syscard-rev { margin-left: auto; color: var(--amber); }
+      .syscard-body { padding: 0.95rem 0.85rem 0.85rem; }
+      .syscard-rows { display: grid; gap: 0.38rem; }
+      .syscard-rows > div {
+        display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 0.55rem; align-items: baseline;
+        padding-bottom: 0.38rem; border-bottom: 1px dashed rgba(44, 53, 48, 0.9);
+      }
+      .syscard-rows > div:last-child { border-bottom: 0; padding-bottom: 0; }
+      .syscard-rows dt { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-3); }
+      .syscard-rows dd { font-family: var(--f-mono); font-size: 0.66rem; word-break: break-word; }
+
+      /* ---------------------------------------------------------------- chain */
+      .chain { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.4rem; margin-top: 2.2rem; }
+      .chain-step {
+        position: relative; border: 1px solid var(--line); border-left: 2px solid var(--amber);
+        border-radius: var(--r); background: var(--bg-surface); padding: 0.75rem 0.8rem 0.8rem;
+      }
+      .chain-step::after {
+        content: '\2192'; position: absolute; right: -1.15rem; top: 50%; transform: translateY(-50%);
+        font-family: var(--f-mono); font-size: 0.8rem; color: var(--line-2);
+      }
+      .chain-step:last-child::after { display: none; }
+      .chain-road { border-left-color: var(--line-2); border-style: dashed; border-left-style: solid; background: transparent; }
+      .chain-n { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.16em; color: var(--tx-3); }
+      .chain-step h3 { font-family: var(--f-display); font-size: 1.1rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 0.12rem 0 0.3rem; }
+      .chain-step p { font-size: 0.8rem; color: var(--tx-2); line-height: 1.45; }
+      .chain-step code { display: inline-block; margin-top: 0.5rem; font-size: 0.56rem; letter-spacing: 0.08em; color: var(--slate); }
+      .chain-road code { color: var(--tx-3); }
+
+      /* -------------------------------------------------------------- section */
+      section { padding: clamp(2.3rem, 4.6vw, 3.8rem) 0; border-top: 1px solid var(--line); }
+      .sec-head { margin-bottom: 1.6rem; }
+      .sec-code { font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--amber); }
+      h2 {
+        font-family: var(--f-display); font-weight: 800; font-size: clamp(1.75rem, 3.2vw, 2.6rem);
+        line-height: 1.03; text-transform: uppercase; margin: 0.4rem 0 0.55rem;
+      }
+      .sec-sum { max-width: 80ch; color: var(--tx-2); font-size: 0.93rem; }
+      .sec-sum code, .inline-code {
+        font-family: var(--f-mono); font-size: 0.85em; color: var(--slate); background: var(--bg-inset);
+        border: 1px solid var(--line); border-radius: 2px; padding: 0.05rem 0.3rem;
       }
 
-      .btn:hover {
-        background-color: #262f2a;
-        border-color: var(--amber-primary);
-        color: var(--amber-primary);
+      /* -------------------------------------------------------------- console */
+      .console-grid { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr); gap: 1rem; align-items: start; }
+      .stage-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-surface); overflow: hidden; }
+      .stage-bar {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;
+        padding: 0.5rem 0.7rem; border-bottom: 1px solid var(--line);
+        font-family: var(--f-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-2);
       }
+      .stage-bar .rec { color: var(--crimson); }
+      .stage-wrap { position: relative; aspect-ratio: 16 / 9; background: #050706; }
+      #sensorCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      .readout { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+      .readout > div { padding: 0.5rem 0.65rem; border-right: 1px solid var(--line); }
+      .readout > div:last-child { border-right: 0; }
+      .readout-k { font-family: var(--f-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx-3); }
+      .readout-v { font-family: var(--f-mono); font-size: 0.88rem; font-weight: 600; color: var(--amber); margin-top: 0.16rem; }
+      .readout-s { font-family: var(--f-mono); font-size: 0.52rem; color: var(--tx-3); margin-top: 0.08rem; }
 
-      .btn-amber {
-        background-color: var(--amber-muted);
-        border-color: var(--amber-primary);
-        color: var(--amber-primary);
+      .controls-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-surface); padding: 0.8rem; display: grid; gap: 0.9rem; }
+      .ctl-group { display: grid; gap: 0.38rem; }
+      .ctl-label {
+        display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem;
+        font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx-3);
       }
-
-      .btn-amber:hover {
-        background-color: var(--amber-primary);
-        color: var(--bg-inset);
-      }
-
-      .btn-hostile {
-        background-color: var(--crimson-muted);
-        border-color: var(--crimson-hostile);
-        color: #f3a6a6;
-      }
-
-      .btn-hostile:hover {
-        background-color: var(--crimson-hostile);
-        color: #ffffff;
-      }
-
-      /* ==========================================================================
-       2. ASYMMETRIC OPERATIONAL BRIEFING & LIVE EO/IR C2 CONSOLE
-       ========================================================================== */
-      .console-section {
-        padding: 1.75rem 0 2.5rem;
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      .dossier-strip {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.75rem;
-        padding-bottom: 1rem;
-        margin-bottom: 1.5rem;
-        border-bottom: 1px solid var(--border-hairline);
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-        color: var(--text-secondary);
-      }
-
-      .dossier-strip strong {
-        color: var(--amber-primary);
-      }
-
-      .console-layout {
-        display: grid;
-        grid-template-columns: 360px 1fr;
-        gap: 1.5rem;
-        align-items: start;
-      }
-
-      /* Left Column: Technical System Briefing */
-      .briefing-pane {
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-sharp);
-        padding: 1.25rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1.15rem;
-      }
-
-      .doc-ref {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        color: var(--amber-primary);
-        letter-spacing: 0.06em;
-      }
-
-      .briefing-title {
-        font-family: var(--font-display);
-        font-size: 2.35rem;
-        font-weight: 800;
-        line-height: 1.02;
-        letter-spacing: 0.01em;
-        text-transform: uppercase;
-        color: var(--text-primary);
-      }
-
-      .briefing-lead {
-        font-size: 0.92rem;
-        color: var(--text-secondary);
-        line-height: 1.55;
-      }
-
-      .spec-list {
-        border-top: 1px solid var(--border-hairline);
-        border-bottom: 1px solid var(--border-hairline);
-        padding: 0.85rem 0;
-        display: flex;
-        flex-direction: column;
-        gap: 0.65rem;
-      }
-
-      .spec-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 0.5rem;
-        font-size: 0.82rem;
-      }
-
-      .spec-key {
-        font-family: var(--font-mono);
-        font-size: 0.73rem;
-        color: var(--text-muted);
-      }
-
-      .spec-val {
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--text-primary);
-        text-align: right;
-      }
-
-      .taxonomy-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-family: var(--font-mono);
-        font-size: 0.74rem;
-      }
-
-      .taxonomy-table th {
-        text-align: left;
-        color: var(--text-muted);
-        font-weight: 500;
-        padding-bottom: 0.4rem;
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      .taxonomy-table td {
-        padding: 0.35rem 0;
-        border-bottom: 1px solid rgba(44, 53, 48, 0.5);
-        color: var(--text-secondary);
-      }
-
-      .taxonomy-table td:first-child {
-        color: var(--amber-primary);
-        font-weight: 700;
-        width: 34px;
-      }
-
-      .taxonomy-table td:last-child {
-        text-align: right;
-        color: var(--text-primary);
-      }
-
-      /* Right Column: Live EO/IR Sensor Viewport + Track Roster */
-      .viewport-pane {
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-sharp);
-        display: flex;
-        flex-direction: column;
-      }
-
-      .viewport-toolbar {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 0.75rem;
-        padding: 0.75rem 1rem;
-        background-color: var(--bg-elevated);
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      .control-cluster {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .segmented-ctrl {
-        display: inline-flex;
-        background-color: var(--bg-inset);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-sharp);
-        padding: 2px;
-      }
-
+      .ctl-label strong { color: var(--amber); font-size: 0.7rem; letter-spacing: 0.06em; }
+      .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.35rem; }
       .seg-btn {
-        font-family: var(--font-mono);
-        font-size: 0.72rem;
-        font-weight: 600;
-        padding: 0.35rem 0.65rem;
-        min-height: 32px;
-        border: none;
-        border-radius: 2px;
-        background: transparent;
-        color: var(--text-secondary);
-        cursor: pointer;
+        font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+        padding: 0.45rem 0.35rem; border: 1px solid var(--line); border-radius: 2px;
+        background: var(--bg-inset); color: var(--tx-2); cursor: pointer; transition: all 0.15s ease;
+      }
+      .seg-btn:hover { color: var(--tx); border-color: var(--line-2); }
+      .seg-btn.active { background: var(--amber-m); border-color: var(--amber); color: var(--amber); }
+      .ctl-hint { font-family: var(--f-mono); font-size: 0.54rem; line-height: 1.5; color: var(--tx-3); }
+
+      input[type='range'] { -webkit-appearance: none; appearance: none; width: 100%; height: 3px; background: var(--line-2); border-radius: 2px; outline: none; }
+      input[type='range']::-webkit-slider-thumb {
+        -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 2px;
+        background: var(--amber); border: 2px solid var(--bg-inset); cursor: pointer;
+      }
+      input[type='range']::-moz-range-thumb {
+        width: 12px; height: 12px; border-radius: 2px; background: var(--amber);
+        border: 2px solid var(--bg-inset); cursor: pointer;
       }
 
-      .seg-btn.active {
-        background-color: var(--amber-muted);
-        color: var(--amber-primary);
-        outline: 1px solid var(--amber-primary);
+      .ctl-actions { display: grid; gap: 0.45rem; }
+      .ctl-actions .btn { width: 100%; padding: 0.55rem 0.7rem; font-size: 0.62rem; }
+      .status-note {
+        font-family: var(--f-mono); font-size: 0.56rem; line-height: 1.55; color: var(--slate);
+        border-left: 2px solid var(--line-2); padding-left: 0.55rem; min-height: 4.2em;
+      }
+      .legend { border-top: 1px solid var(--line); padding-top: 0.65rem; }
+      .legend-title { font-family: var(--f-mono); font-size: 0.52rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx-3); margin-bottom: 0.35rem; }
+      .legend-chip { display: flex; align-items: center; gap: 0.5rem; font-family: var(--f-mono); font-size: 0.62rem; padding: 0.12rem 0; }
+      .legend-swatch { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+      .legend-level { min-width: 4.6rem; font-weight: 700; letter-spacing: 0.08em; }
+      .legend-class { color: var(--tx-2); text-transform: uppercase; letter-spacing: 0.08em; }
+
+      /* --------------------------------------------------------------- roster */
+      .roster-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin: 1.25rem 0 0.5rem; }
+      .roster-head h3 { font-family: var(--f-display); font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; }
+      .roster-head span { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-3); }
+      .roster-scroll { border: 1px solid var(--line); border-radius: var(--r); overflow-x: auto; background: var(--bg-surface); }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 0.5rem 0.65rem; border-bottom: 1px solid rgba(44, 53, 48, 0.7); white-space: nowrap; }
+      thead th {
+        font-family: var(--f-mono); font-size: 0.54rem; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--tx-3); background: var(--bg-inset); position: sticky; top: 0;
+      }
+      tbody td { font-family: var(--f-mono); font-size: 0.66rem; color: var(--tx-2); }
+      tbody tr:last-child td { border-bottom: 0; }
+      tbody tr.row-dim td { opacity: 0.45; }
+      td.t-id { color: var(--tx); font-weight: 600; }
+      td.t-cls { text-transform: uppercase; letter-spacing: 0.06em; color: var(--tx); }
+      .threat-chip {
+        display: inline-flex; align-items: center; gap: 0.35rem; font-family: var(--f-mono); font-size: 0.58rem;
+        font-weight: 700; letter-spacing: 0.08em; padding: 0.1rem 0.35rem; border-radius: 2px;
+        border: 1px solid currentColor;
+      }
+      .conf-cell { display: inline-flex; align-items: center; gap: 0.4rem; }
+      .conf-track { width: 44px; height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+      .conf-fill { height: 100%; background: var(--amber); }
+
+      /* ------------------------------------------------------------- pipeline */
+      .pipe-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; }
+      .pipe-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-surface); padding: 0.85rem; display: grid; gap: 0.4rem; align-content: start; }
+      .pipe-n { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.16em; color: var(--tx-3); }
+      .pipe-card h3 { font-family: var(--f-display); font-size: 1.25rem; letter-spacing: 0.1em; text-transform: uppercase; }
+      .pipe-card p { font-size: 0.82rem; color: var(--tx-2); }
+      .pipe-card .mod { font-family: var(--f-mono); font-size: 0.56rem; color: var(--slate); letter-spacing: 0.06em; }
+      .pipe-cost {
+        font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--amber); border-top: 1px dashed var(--line); padding-top: 0.4rem; margin-top: 0.1rem;
+      }
+      .callout {
+        display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.8rem; align-items: start;
+        margin-top: 0.9rem; padding: 0.85rem 0.9rem; border: 1px dashed var(--line-2); border-left: 2px solid var(--crimson);
+        border-radius: var(--r); background: rgba(214, 69, 69, 0.05);
+      }
+      .callout-k { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--crimson); white-space: nowrap; }
+      .callout p { font-size: 0.82rem; color: var(--tx-2); }
+      .callout strong { color: var(--tx); font-weight: 600; }
+
+      /* ----------------------------------------------------------- validation */
+      .prog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+      .prog-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-surface); padding: 0.85rem; }
+      .prog-card.now { border-color: var(--amber); border-top: 2px solid var(--amber); }
+      .prog-card h3 { font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.1em; color: var(--tx); }
+      .prog-card .prog-sub { font-family: var(--f-mono); font-size: 0.54rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx-3); margin-top: 0.15rem; }
+      .prog-big { display: flex; align-items: baseline; gap: 0.5rem; margin-top: 0.6rem; }
+      .prog-big b { font-family: var(--f-mono); font-size: 1.55rem; color: var(--tx); letter-spacing: -0.02em; }
+      .prog-big span { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-3); }
+      .prog-list { display: grid; gap: 0.25rem; margin-top: 0.6rem; }
+      .prog-list div { display: flex; justify-content: space-between; gap: 0.5rem; font-family: var(--f-mono); font-size: 0.6rem; color: var(--tx-2); border-top: 1px dashed rgba(44, 53, 48, 0.8); padding-top: 0.25rem; }
+      .prog-list b { color: var(--tx); }
+      .delta-up { color: var(--emerald) !important; }
+      .delta-down { color: var(--crimson) !important; }
+
+      .inspector { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.7rem; margin-top: 1rem; }
+      .insp-list { display: grid; gap: 0.35rem; align-content: start; }
+      .insp-btn {
+        display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+        font-family: var(--f-mono); font-size: 0.66rem; letter-spacing: 0.06em; text-transform: uppercase;
+        padding: 0.55rem 0.65rem; border: 1px solid var(--line); border-left: 2px solid var(--line-2); border-radius: 2px;
+        background: var(--bg-surface); color: var(--tx-2); cursor: pointer; text-align: left; transition: all 0.15s ease;
+      }
+      .insp-btn:hover { color: var(--tx); border-color: var(--line-2); }
+      .insp-btn.active { background: var(--amber-m); border-color: var(--amber); border-left-color: var(--amber); color: var(--amber); }
+      .insp-btn b { font-weight: 600; }
+      .insp-btn span { color: var(--tx-3); }
+      .insp-btn.active span { color: var(--amber); }
+      .insp-panel { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-surface); padding: 0.85rem; }
+      .insp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+      .insp-head h3 { font-family: var(--f-display); font-size: 1.4rem; letter-spacing: 0.1em; text-transform: uppercase; }
+      .insp-meta { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--tx-3); }
+      .insp-note { font-size: 0.82rem; color: var(--tx-2); margin: 0.35rem 0 0.75rem; }
+      .bars { display: grid; gap: 0.55rem; }
+      .bar-row { display: grid; grid-template-columns: 92px minmax(0, 1fr) 56px; gap: 0.6rem; align-items: center; }
+      .bar-k { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-3); }
+      .bar-track { height: 8px; background: var(--bg-inset); border: 1px solid var(--line); border-radius: 2px; overflow: hidden; }
+      .bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, rgba(224, 159, 62, 0.55), var(--amber)); transition: width 0.55s cubic-bezier(0.2, 0.8, 0.2, 1); }
+      .bar-val { font-family: var(--f-mono); font-size: 0.68rem; font-weight: 600; color: var(--tx); text-align: right; }
+
+      .table-toggle { margin-top: 0.9rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-surface); }
+      .table-toggle summary {
+        cursor: pointer; padding: 0.6rem 0.75rem; font-family: var(--f-mono); font-size: 0.6rem;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--tx-2);
+      }
+      .table-toggle summary:hover { color: var(--amber); }
+      .table-toggle[open] summary { border-bottom: 1px solid var(--line); color: var(--amber); }
+      .table-toggle .roster-scroll { border: 0; border-radius: 0; background: transparent; }
+
+      /* --------------------------------------------------------------- deploy */
+      .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+      .tab-btn {
+        font-family: var(--f-mono); font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase;
+        padding: 0.5rem 0.75rem; border: 1px solid var(--line); border-radius: 2px;
+        background: var(--bg-inset); color: var(--tx-2); cursor: pointer; transition: all 0.15s ease;
+      }
+      .tab-btn:hover { color: var(--tx); border-color: var(--line-2); }
+      .tab-btn.active { background: var(--amber-m); border-color: var(--amber); color: var(--amber); }
+      .code-wrap { position: relative; margin-top: 0.7rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-inset); }
+      .code-wrap pre { padding: 0.9rem 4.2rem 0.9rem 0.9rem; overflow-x: auto; font-family: var(--f-mono); font-size: 0.7rem; line-height: 1.7; color: var(--tx); }
+      .code-wrap .cli-comment { color: var(--tx-3); }
+      .copy-btn {
+        position: absolute; top: 0.55rem; right: 0.55rem; font-family: var(--f-mono); font-size: 0.54rem;
+        letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 0.55rem; border: 1px solid var(--line-2);
+        border-radius: 2px; background: var(--bg-surface); color: var(--tx-2); cursor: pointer; transition: all 0.15s ease;
+      }
+      .copy-btn:hover { color: var(--amber); border-color: var(--amber); }
+      .cli-explain { margin-top: 0.6rem; font-family: var(--f-mono); font-size: 0.58rem; line-height: 1.6; color: var(--slate); }
+
+      /* ----------------------------------------------------------------- repo */
+      .repo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+      .repo-item { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 0.75rem; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-left: 2px solid var(--line-2); border-radius: 2px; background: var(--bg-surface); }
+      .repo-path { font-family: var(--f-mono); font-size: 0.62rem; color: var(--amber); word-break: break-word; }
+      .repo-desc { font-size: 0.78rem; color: var(--tx-2); }
+
+      /* --------------------------------------------------------------- footer */
+      footer { border-top: 1px solid var(--line); padding: 1.6rem 0 2.2rem; }
+      .foot-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+      .foot-meta { font-family: var(--f-mono); font-size: 0.56rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tx-3); line-height: 1.8; }
+      .foot-links { display: flex; gap: 1rem; font-family: var(--f-mono); font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase; }
+
+      /* -------------------------------------------------------------- reveal */
+      .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
+      .reveal.in { opacity: 1; transform: none; }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .reveal { opacity: 1; transform: none; transition: none; }
+        .dot { animation: none; }
+        .bar-fill { transition: none; }
       }
 
-      .conf-control {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.55rem;
-        background-color: var(--bg-inset);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-sharp);
-        padding: 0.3rem 0.65rem;
-        min-height: 36px;
-        font-family: var(--font-mono);
-        font-size: 0.73rem;
-        color: var(--text-secondary);
+      /* ------------------------------------------------------------ responsive */
+      @media (max-width: 1080px) {
+        .hero-grid { grid-template-columns: minmax(0, 1fr); }
+        .console-grid { grid-template-columns: minmax(0, 1fr); }
+        .chain { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .chain-step::after { display: none; }
+        .pipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .prog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
 
-      .conf-control input[type="range"] {
-        width: 92px;
-        accent-color: var(--amber-primary);
-        cursor: pointer;
+      @media (max-width: 820px) {
+        .spec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .prog-grid { grid-template-columns: minmax(0, 1fr); }
+        .inspector { grid-template-columns: minmax(0, 1fr); }
+        .repo-grid { grid-template-columns: minmax(0, 1fr); }
+        .nav { display: none; }
+        .sys-pill { margin-left: auto; }
       }
 
-      .canvas-frame {
-        position: relative;
-        width: 100%;
-        aspect-ratio: 16 / 9;
-        min-height: 350px;
-        background-color: var(--bg-inset);
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      canvas#sensorCanvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-      }
-
-      .sensor-caption-bar {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.55rem 1rem;
-        background-color: var(--bg-inset);
-        border-bottom: 1px solid var(--border-hairline);
-        font-family: var(--font-mono);
-        font-size: 0.73rem;
-        color: var(--text-secondary);
-      }
-
-      .roster-container {
-        padding: 0.9rem 1rem 1rem;
-      }
-
-      .roster-header {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.5rem;
-        margin-bottom: 0.65rem;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-      }
-
-      .roster-scroll {
-        width: 100%;
-        overflow-x: auto;
-      }
-
-      table.roster-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-      }
-
-      .roster-table th,
-      .roster-table td {
-        padding: 0.48rem 0.6rem;
-        text-align: left;
-        border-bottom: 1px solid var(--border-hairline);
-        white-space: nowrap;
-      }
-
-      .roster-table th {
-        color: var(--text-muted);
-        font-weight: 600;
-        font-size: 0.69rem;
-        background-color: var(--bg-inset);
-      }
-
-      .roster-table tr.row-dropped td {
-        color: var(--text-muted);
-        background-color: rgba(10, 13, 11, 0.55);
-      }
-
-      .status-tag {
-        display: inline-block;
-        padding: 0.12rem 0.42rem;
-        border-radius: 2px;
-        font-size: 0.68rem;
-        font-weight: 700;
-      }
-
-      .tag-CRITICAL {
-        background: var(--crimson-muted);
-        color: #f59e9e;
-        border: 1px solid var(--crimson-hostile);
-      }
-      .tag-HIGH {
-        background: var(--amber-muted);
-        color: var(--amber-primary);
-        border: 1px solid var(--amber-primary);
-      }
-      .tag-NOMINAL {
-        background: var(--emerald-muted);
-        color: var(--emerald-nominal);
-        border: 1px solid var(--emerald-nominal);
-      }
-      .tag-DROPPED {
-        background: var(--bg-inset);
-        color: var(--text-muted);
-        border: 1px solid var(--border-hairline);
-      }
-
-      /* ==========================================================================
-       3. EMPIRICAL VALIDATION & PROGRESSION MATRIX (#telemetry)
-       ========================================================================== */
-      .dossier-section {
-        padding: 2.75rem 0;
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      .section-head {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 1rem;
-        margin-bottom: 1.5rem;
-      }
-
-      .section-code {
-        font-family: var(--font-mono);
-        font-size: 0.73rem;
-        color: var(--amber-primary);
-        letter-spacing: 0.06em;
-        margin-bottom: 0.25rem;
-      }
-
-      .section-heading {
-        font-family: var(--font-display);
-        font-size: 1.95rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.015em;
-        line-height: 1.1;
-      }
-
-      .section-summary {
-        font-size: 0.9rem;
-        color: var(--text-secondary);
-        max-width: 66ch;
-      }
-
-      .telemetry-grid {
-        display: grid;
-        grid-template-columns: 1.25fr 1fr;
-        gap: 1.5rem;
-        align-items: start;
-      }
-
-      .data-block {
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-sharp);
-        padding: 1.15rem;
-      }
-
-      .block-title-bar {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.5rem;
-        padding-bottom: 0.75rem;
-        margin-bottom: 0.9rem;
-        border-bottom: 1px solid var(--border-hairline);
-        font-family: var(--font-mono);
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--text-primary);
-      }
-
-      table.metrics-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-family: var(--font-mono);
-        font-size: 0.77rem;
-      }
-
-      .metrics-table th,
-      .metrics-table td {
-        padding: 0.55rem 0.6rem;
-        text-align: left;
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      .metrics-table th {
-        color: var(--text-muted);
-        font-size: 0.69rem;
-        background-color: var(--bg-inset);
-      }
-
-      .num-highlight {
-        color: var(--amber-primary);
-        font-weight: 700;
-      }
-
-      .num-gain {
-        color: var(--emerald-nominal);
-        font-weight: 600;
-      }
-
-      .chart-canvas-wrap {
-        width: 100%;
-        height: 270px;
-        background-color: var(--bg-inset);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-sharp);
-        padding: 0.5rem;
-      }
-
-      canvas#benchmarkChart {
-        width: 100%;
-        height: 100%;
-        display: block;
-      }
-
-      .chart-note {
-        margin-top: 0.75rem;
-        font-size: 0.82rem;
-        color: var(--text-secondary);
-        line-height: 1.5;
-      }
-
-      /* ==========================================================================
-       4. DETERMINISTIC PROCESSING PIPELINE (#architecture)
-       ========================================================================== */
-      .signal-flow {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        gap: 0.75rem;
-      }
-
-      .stage-box {
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-top: 2px solid var(--border-active);
-        border-radius: var(--radius-sharp);
-        padding: 0.95rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.45rem;
-      }
-
-      .stage-box.stage-hot {
-        border-top-color: var(--amber-primary);
-      }
-
-      .stage-index {
-        font-family: var(--font-mono);
-        font-size: 0.69rem;
-        color: var(--amber-primary);
-      }
-
-      .stage-file {
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        font-weight: 700;
-        color: var(--text-primary);
-      }
-
-      .stage-desc {
-        font-size: 0.8rem;
-        color: var(--text-secondary);
-        line-height: 1.45;
-      }
-
-      .stage-budget {
-        margin-top: auto;
-        padding-top: 0.5rem;
-        border-top: 1px solid var(--border-hairline);
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        color: var(--emerald-nominal);
-      }
-
-      /* ==========================================================================
-       5. OFFLINE DEPLOYMENT & VERIFICATION (#deployment)
-       ========================================================================== */
-      .deploy-panel {
-        background-color: var(--bg-surface);
-        border: 1px solid var(--border-hairline);
-        border-radius: var(--radius-sharp);
-      }
-
-      .deploy-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 0.75rem;
-        padding: 0.65rem 1rem;
-        background-color: var(--bg-elevated);
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      .cli-output {
-        padding: 1.1rem 1.25rem;
-        background-color: var(--bg-inset);
-        font-family: var(--font-mono);
-        font-size: 0.8rem;
-        line-height: 1.65;
-        color: var(--text-primary);
-        overflow-x: auto;
-        border-bottom: 1px solid var(--border-hairline);
-      }
-
-      .cli-comment {
-        color: var(--text-muted);
-      }
-
-      .cli-explain {
-        padding: 0.85rem 1.25rem;
-        font-size: 0.84rem;
-        color: var(--text-secondary);
-      }
-
-      /* ==========================================================================
-       FOOTER
-       ========================================================================== */
-      .dossier-footer {
-        padding: 1.75rem 0 2.5rem;
-        font-family: var(--font-mono);
-        font-size: 0.75rem;
-        color: var(--text-secondary);
-      }
-
-      .footer-row {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        gap: 1rem;
-      }
-
-      /* ==========================================================================
-       RESPONSIVE BREAKPOINTS
-       ========================================================================== */
-      @media (max-width: 1120px) {
-        .console-layout,
-        .telemetry-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .signal-flow {
-          grid-template-columns: repeat(3, 1fr);
-        }
-      }
-
-      @media (max-width: 720px) {
-        .cmd-nav {
-          display: none;
-        }
-
-        .signal-flow {
-          grid-template-columns: 1fr;
-        }
-
-        .canvas-frame {
-          min-height: 270px;
-        }
-
-        .briefing-title {
-          font-size: 1.95rem;
-        }
+      @media (max-width: 620px) {
+        .chain { grid-template-columns: minmax(0, 1fr); }
+        .pipe-grid { grid-template-columns: minmax(0, 1fr); }
+        .readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .readout > div:nth-child(2) { border-right: 0; }
+        .readout > div:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+        .repo-item { grid-template-columns: minmax(0, 1fr); gap: 0.2rem; }
+        .bar-row { grid-template-columns: 78px minmax(0, 1fr) 48px; }
       }
     </style>
   </head>
   <body>
-    <!-- 1. TOP COMMAND BAR -->
-    <header class="command-bar">
-      <div class="container command-bar-inner">
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            flex-wrap: wrap;
-          "
-        >
-          <a href="#console" class="sys-id">
-            <span class="sys-reticle">
-              <img src="data:image/webp;base64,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" alt="PEREGRIN logo" width="40" height="40" decoding="async" />
-            </span>
-            <span>PEREGRIN // REV v0.2.0-alpha</span>
-          </a>
-          <span class="sys-status-readout">
-            <span class="status-led" aria-hidden="true"></span>
-            <span>OFFLINE-CAPABLE • CUDA FP16 • 4.2ms</span>
-          </span>
-        </div>
-
-        <nav class="cmd-nav" aria-label="Technical Dossier Sections">
-          <a href="#console">EO/IR CONSOLE</a>
-          <a href="#telemetry">VALIDATION DATA</a>
-          <a href="#architecture">SIGNAL PIPELINE</a>
-          <a href="#deployment">DEPLOYMENT</a>
-        </nav>
-
-        <a
-          href="https://github.com/elukit/PEREGRIN"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-amber"
-        >
-          <span>SOURCE REPO</span>
+    <header class='cmdbar'>
+      <div class='wrap cmdbar-inner'>
+        <a class='brand' href='#top' aria-label='PEREGRIN home'>
+          <img src='peregrin-mark.png' alt='' width='34' height='34' decoding='async' />
+          <span class='brand-name'>PEREGRIN</span>
+          <span class='brand-rev'>v0.3.0-alpha</span>
         </a>
+        <nav class='nav' aria-label='Sections'>
+          <a href='#console'>01 Console</a>
+          <a href='#pipeline'>02 Pipeline</a>
+          <a href='#validation'>03 Validation</a>
+          <a href='#deploy'>04 Deploy</a>
+          <a href='#repo'>05 Repo</a>
+          <a class='nav-ext' href='https://github.com/elukit/PEREGRIN' target='_blank' rel='noopener'>GitHub &#8599;</a>
+        </nav>
+        <span class='sys-pill'><span class='dot'></span>AIR-GAPPED</span>
       </div>
     </header>
 
-    <!-- 2. ASYMMETRIC OPERATIONAL HEADER & LIVE EO/IR C2 CONSOLE -->
-    <main>
-      <section id="console" class="console-section">
-        <div class="container">
-          <div class="dossier-strip">
-            <span
-              >SYSTEM:
-              <strong>COUNTER-UNMANNED AERIAL SYSTEM (C-UAS)</strong></span
-            >
-            <span
-              >WEIGHTS:
-              <strong
-                >models/aegis_v0.2-alpha.pt (5.3 MB • 2.39M PARAMS)</strong
-              ></span
-            >
-            <span
-              >DATASET:
-              <strong
-                >51,032 UNIFIED FRAMES (DAOD + MULTI-UAV + DUT ANTI-UAV)</strong
-              ></span
-            >
+    <main id='top'>
+      <div class='wrap hero'>
+        <div class='hero-grid'>
+          <div>
+            <p class='eyebrow'>Counter-unmanned aerial system // optical detection</p>
+            <h1>Detect. Track. Triage.<span class='h1-dim'>All on the edge.</span></h1>
+            <p class='lead'>
+              PEREGRIN is an <strong>offline counter-UAS stack</strong> for electro-optical sensors. A YOLO26n
+              detector at <strong>960 &times; 960</strong> finds five classes of aerial object, ByteTrack keeps a
+              stable ID on each one, and a fixed severity map tags every track
+              <strong>CRITICAL &rarr; IGNORE</strong> before it reaches a local Streamlit console. No cloud, no
+              telemetry, and no intercept claim the code cannot back up.
+            </p>
+            <div class='cta-row'>
+              <a class='btn btn-amber' href='#console'>Run the live console demo</a>
+              <a class='btn btn-ghost' href='https://github.com/elukit/PEREGRIN' target='_blank' rel='noopener'>Source on GitHub &#8599;</a>
+            </div>
+            <div class='spec-grid'>
+              <div class='spec'>
+                <div class='spec-k'>Checkpoint</div>
+                <div class='spec-v'>v0.3.0-alpha</div>
+                <div class='spec-s'>5.3 MB &middot; 2.39M params</div>
+              </div>
+              <div class='spec'>
+                <div class='spec-k'>Backbone</div>
+                <div class='spec-v'>yolo26n</div>
+                <div class='spec-s'>5.4 GFLOPs &middot; FP16</div>
+              </div>
+              <div class='spec'>
+                <div class='spec-k'>Input</div>
+                <div class='spec-v'>960 &times; 960</div>
+                <div class='spec-s'>2.25&times; area vs 640px</div>
+              </div>
+              <div class='spec'>
+                <div class='spec-k'>Dataset</div>
+                <div class='spec-v'>51,032 frames</div>
+                <div class='spec-s'>33,915 train &middot; 9,248 val &middot; 7,869 test</div>
+              </div>
+            </div>
           </div>
 
-          <div class="console-layout">
-            <!-- Left: Concrete Technical Specification & 5-Class Taxonomy -->
-            <aside class="briefing-pane">
-              <div>
-                <div class="doc-ref">SPECIFICATION // AIR-GAPPED EDGE C2</div>
-                <h1 class="briefing-title">
-                  Electro-Optical Aerial Threat Detection &amp; Intercept C2
-                </h1>
+          <aside class='syscard' aria-label='System summary'>
+            <div class='syscard-head'>
+              <span class='dot'></span>System status<span class='syscard-rev'>REV v0.3.0-alpha</span>
+            </div>
+            <div class='syscard-body'>
+              <dl class='syscard-rows'>
+                <div><dt>checkpoint</dt><dd>models/peregrin_v0.3-alpha.pt</dd></div>
+                <div><dt>classes</dt><dd>drone &middot; bird &middot; airplane &middot; helicopter &middot; missile</dd></div>
+                <div><dt>triage</dt><dd>CRITICAL &middot; HIGH &middot; MEDIUM &middot; LOW &middot; IGNORE</dd></div>
+                <div><dt>association</dt><dd>ByteTrack &middot; persistent IDs</dd></div>
+                <div><dt>console</dt><dd>streamlit run dashboard/app.py</dd></div>
+                <div><dt>network</dt><dd>none at inference time</dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+
+        <ol class='chain'>
+          <li class='chain-step'>
+            <span class='chain-n'>01</span>
+            <h3>Acquire</h3>
+            <p>YOLO26n runs at 960px, FP16, 0.30 default confidence across five classes.</p>
+            <code>src/detector.py</code>
+          </li>
+          <li class='chain-step'>
+            <span class='chain-n'>02</span>
+            <h3>Associate</h3>
+            <p>ByteTrack keeps one ID per object across frames, so a re-entry is not a brand-new target.</p>
+            <code>persist=True</code>
+          </li>
+          <li class='chain-step'>
+            <span class='chain-n'>03</span>
+            <h3>Triage</h3>
+            <p>A fixed map turns class into severity. No learned risk model, no hidden weights.</p>
+            <code>THREAT_LEVELS</code>
+          </li>
+          <li class='chain-step'>
+            <span class='chain-n'>04</span>
+            <h3>Operate</h3>
+            <p>Annotated frames and a live roster render in the local Streamlit C2 console.</p>
+            <code>dashboard/app.py</code>
+          </li>
+          <li class='chain-step chain-road'>
+            <span class='chain-n'>05</span>
+            <h3>Intercept</h3>
+            <p>Guidance, fire control and C2 hand-off are not implemented. Roadmap only.</p>
+            <code>not in v0.3</code>
+          </li>
+        </ol>
+      </div>
+
+      <section id='console'>
+        <div class='wrap'>
+          <div class='sec-head reveal'>
+            <p class='sec-code'>Section 01 // Live EO/IR console &mdash; browser simulation</p>
+            <h2>Watch the whole pipeline run on one frame</h2>
+            <p class='sec-sum'>
+              This is a synthetic sensor scene, not recorded footage &mdash; but it runs the same class list,
+              confidence threshold and threat map as <code>src/detector.py</code>. Switch between the three released
+              checkpoints to see what the resolution jump and the DUT fine-tune buy: the two distant micro-UAVs on the
+              horizon only clear the 0.30 threshold from v0.2 onward, and v0.3 holds them with more margin.
+            </p>
+          </div>
+
+          <div class='console-grid reveal'>
+            <div class='stage-card'>
+              <div class='stage-bar'>
+                <span id='feedLabel'>EO feed &middot; simulated scene</span>
+                <span><span class='rec'>&#9679; REC</span> &middot; <span id='feedSpec'>960&times;960 &middot; CPU</span></span>
               </div>
-
-              <p class="briefing-lead">
-                PEREGRIN executes optical target acquisition, ByteTrack Kalman
-                state estimation, kinematic threat scoring, and proportional
-                navigation lead-angle vectoring locally on edge GPUs with zero
-                external network calls.
-              </p>
-
-              <div class="spec-list">
-                <div class="spec-row">
-                  <span class="spec-key">DETECTOR BACKBONE</span>
-                  <span class="spec-val">YOLO26n (5.4 GFLOPs)</span>
+              <div class='stage-wrap'>
+                <canvas id='sensorCanvas' role='img' aria-label='Simulated sensor view with detection boxes, track IDs and threat labels'></canvas>
+              </div>
+              <div class='readout'>
+                <div>
+                  <div class='readout-k'>Inference</div>
+                  <div class='readout-v' id='roLatency'>93 ms</div>
+                  <div class='readout-s' id='roLatencySub'>v0.3 &middot; 960px &middot; CPU</div>
                 </div>
-                <div class="spec-row">
-                  <span class="spec-key">INPUT RESOLUTION</span>
-                  <span class="spec-val">960 × 960 px (2.25× area)</span>
+                <div>
+                  <div class='readout-k'>Detected</div>
+                  <div class='readout-v' id='roDetected'>0 / 7</div>
+                  <div class='readout-s' id='roDetectedSub'>conf &ge; 0.30</div>
                 </div>
-                <div class="spec-row">
-                  <span class="spec-key">ASSOCIATION</span>
-                  <span class="spec-val">ByteTrack Kalman Filter</span>
+                <div>
+                  <div class='readout-k'>Threshold</div>
+                  <div class='readout-v' id='roConf'>0.30</div>
+                  <div class='readout-s'>user adjustable</div>
                 </div>
-                <div class="spec-row">
-                  <span class="spec-key">GUIDANCE LAW</span>
-                  <span class="spec-val">Proportional Navigation</span>
-                </div>
-                <div class="spec-row">
-                  <span class="spec-key">TELEMETRY STORE</span>
-                  <span class="spec-val">Local SQLite / JSON Logs</span>
+                <div>
+                  <div class='readout-k'>Pipeline stage</div>
+                  <div class='readout-v' id='roStage'>ACQUIRE</div>
+                  <div class='readout-s' id='roStageSub'>step 1 of 4</div>
                 </div>
               </div>
+            </div>
 
-              <div>
-                <div class="doc-ref" style="margin-bottom: 0.45rem">
-                  CANONICAL 5-CLASS SCHEMA (data.yaml)
+            <aside class='controls-card'>
+              <div class='ctl-group'>
+                <span class='ctl-label'>Checkpoint</span>
+                <div class='seg' role='group' aria-label='Checkpoint'>
+                  <button class='seg-btn' id='btnV01' type='button' aria-pressed='false'>v0.1 &middot; 640px</button>
+                  <button class='seg-btn' id='btnV02' type='button' aria-pressed='false'>v0.2 &middot; 960px</button>
+                  <button class='seg-btn active' id='btnV03' type='button' aria-pressed='true'>v0.3 &middot; 960px</button>
                 </div>
-                <table class="taxonomy-table">
-                  <thead>
-                    <tr>
-                      <th>ID</th>
-                      <th>CLASS LABEL</th>
-                      <th>VAL mAP@50</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>0</td>
-                      <td>drone (micro / multi-rotor UAV)</td>
-                      <td>0.763</td>
-                    </tr>
-                    <tr>
-                      <td>1</td>
-                      <td>bird (biological clutter)</td>
-                      <td>0.706</td>
-                    </tr>
-                    <tr>
-                      <td>2</td>
-                      <td>airplane (fixed-wing)</td>
-                      <td>0.933</td>
-                    </tr>
-                    <tr>
-                      <td>3</td>
-                      <td>helicopter (rotary-wing)</td>
-                      <td>0.985</td>
-                    </tr>
-                    <tr>
-                      <td>4</td>
-                      <td>missile (high-velocity inbound)</td>
-                      <td>0.868</td>
-                    </tr>
-                  </tbody>
-                </table>
+                <p class='ctl-hint' id='ckptHint'>v0.3.0-alpha &middot; drone recall 0.723 &middot; drone mAP50 0.766</p>
               </div>
-
-              <div style="display: flex; flex-wrap: wrap; gap: 0.55rem">
-                <a href="#telemetry" class="btn">INSPECT BENCHMARKS</a>
-                <a href="#deployment" class="btn">LOCAL SETUP CLI</a>
+              <div class='ctl-group'>
+                <span class='ctl-label'>Sensor palette</span>
+                <div class='seg' role='group' aria-label='Sensor palette'>
+                  <button class='seg-btn active' id='btnEo' type='button' aria-pressed='true'>EO &middot; daylight</button>
+                  <button class='seg-btn' id='btnIr' type='button' aria-pressed='false'>IR &middot; white-hot</button>
+                </div>
+              </div>
+              <div class='ctl-group'>
+                <label class='ctl-label' for='sliderConf'>Confidence threshold <strong id='labelConf'>0.30</strong></label>
+                <input id='sliderConf' type='range' min='0.10' max='0.90' step='0.05' value='0.30' />
+              </div>
+              <div class='ctl-actions'>
+                <button class='btn btn-amber' id='btnInjectUav' type='button'>+ Inject pop-up UAV</button>
+                <button class='btn btn-ghost' id='btnFreeze' type='button'>Freeze frame</button>
+              </div>
+              <p class='status-note' id='statusNote' aria-live='polite'>&nbsp;</p>
+              <div class='legend'>
+                <div class='legend-title'>Threat map &mdash; src/detector.py</div>
+                <div id='legendList'></div>
               </div>
             </aside>
+          </div>
 
-            <!-- Right: Interactive Electro-Optical Sensor Viewport -->
-            <div class="viewport-pane">
-              <div class="viewport-toolbar">
-                <div class="control-cluster">
-                  <div
-                    class="segmented-ctrl"
-                    role="group"
-                    aria-label="Model Checkpoint Comparison"
-                  >
-                    <button id="btnModelV01" class="seg-btn" type="button">
-                      v0.1.0-alpha (640px • R 0.602)
-                    </button>
-                    <button
-                      id="btnModelV02"
-                      class="seg-btn active"
-                      type="button"
-                    >
-                      v0.2.0-alpha (960px • R 0.705)
-                    </button>
-                  </div>
+          <div class='roster-head reveal'>
+            <h3>Live track roster</h3>
+            <span id='rosterMeta'>7 tracks &middot; 0 above threshold</span>
+          </div>
+          <div class='roster-scroll reveal'>
+            <table class='roster'>
+              <caption class='sr-only'>Simulated tracks with class, confidence, range, velocity, bearing and threat level</caption>
+              <thead>
+                <tr>
+                  <th scope='col'>Track</th>
+                  <th scope='col'>Class</th>
+                  <th scope='col'>Conf</th>
+                  <th scope='col'>Range</th>
+                  <th scope='col'>Velocity</th>
+                  <th scope='col'>Bearing</th>
+                  <th scope='col'>Threat</th>
+                  <th scope='col'>Status</th>
+                </tr>
+              </thead>
+              <tbody id='rosterBody'></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <section id='pipeline'>
+        <div class='wrap'>
+          <div class='sec-head reveal'>
+            <p class='sec-code'>Section 02 // What actually runs</p>
+            <h2>One frame, four deterministic steps</h2>
+            <p class='sec-sum'>
+              Every stage is a plain function in a file you can read in a sitting. Nothing sits behind an API key or a
+              hosted service, so the same frame produces the same boxes on your laptop and on an air-gapped host.
+            </p>
+          </div>
 
-                  <div
-                    class="segmented-ctrl"
-                    role="group"
-                    aria-label="Sensor Palette"
-                  >
-                    <button
-                      id="btnPaletteEo"
-                      class="seg-btn active"
-                      type="button"
-                    >
-                      EO-DAYLIGHT
-                    </button>
-                    <button id="btnPaletteIr" class="seg-btn" type="button">
-                      IR-WHOT
-                    </button>
-                  </div>
-                </div>
+          <div class='pipe-grid reveal'>
+            <article class='pipe-card'>
+              <span class='pipe-n'>01 / ACQUIRE</span>
+              <h3>Detection</h3>
+              <p>
+                YOLO26n at 960&times;960 letterbox, 0.30 confidence, 0.45 IoU. Five classes: drone, bird, airplane,
+                helicopter, missile.
+              </p>
+              <span class='mod'>src/detector.py &middot; detect()</span>
+              <span class='pipe-cost'>93 ms / frame &middot; CPU, 960px</span>
+            </article>
+            <article class='pipe-card'>
+              <span class='pipe-n'>02 / ASSOCIATE</span>
+              <h3>Track IDs</h3>
+              <p>
+                ByteTrack runs with <code>persist=True</code>, so one object keeps one ID across frames. A target that
+                leaves the frame and returns is not counted twice.
+              </p>
+              <span class='mod'>src/detector.py &middot; track()</span>
+              <span class='pipe-cost'>stable IDs &middot; no side daemon</span>
+            </article>
+            <article class='pipe-card'>
+              <span class='pipe-n'>03 / TRIAGE</span>
+              <h3>Threat map</h3>
+              <p>
+                <code>THREAT_LEVELS</code> maps class to severity: missile CRITICAL, drone HIGH, helicopter MEDIUM,
+                airplane LOW, bird IGNORE.
+              </p>
+              <span class='mod'>src/detector.py &middot; THREAT_LEVELS</span>
+              <span class='pipe-cost'>5 levels &middot; fixed, auditable</span>
+            </article>
+            <article class='pipe-card'>
+              <span class='pipe-n'>04 / OPERATE</span>
+              <h3>HUD + console</h3>
+              <p>
+                OpenCV draws class-coloured boxes, <code>#ID CLASS conf [THREAT]</code> tags, FPS and target count, then
+                returns <code>(frame, detections, fps)</code> to Streamlit.
+              </p>
+              <span class='mod'>src/detector.py &middot; annotate()</span>
+              <span class='pipe-cost'>local UI &middot; dashboard/app.py</span>
+            </article>
+          </div>
 
-                <div class="control-cluster">
-                  <label class="conf-control" for="sliderConf">
-                    <span>CONF</span>
-                    <input
-                      id="sliderConf"
-                      type="range"
-                      min="0.15"
-                      max="0.75"
-                      step="0.05"
-                      value="0.30"
-                    />
-                    <strong id="labelConf" style="color: var(--amber-primary)"
-                      >0.30</strong
-                    >
-                  </label>
-
-                  <button
-                    id="btnInjectUav"
-                    class="btn btn-hostile"
-                    type="button"
-                  >
-                    + INJECT POP-UP UAV
-                  </button>
-                </div>
-              </div>
-
-              <div class="canvas-frame">
-                <canvas id="sensorCanvas"></canvas>
-              </div>
-
-              <div class="sensor-caption-bar">
-                <span id="sensorStatusNote"
-                  >ACTIVE CHECKPOINT: v0.2.0-alpha (960px) — Sub-20px horizon
-                  micro-UAVs #TRK-101 and #TRK-107 locked with proportional
-                  intercept vectors.</span
-                >
-                <span id="frameMetricsReadout"
-                  >LATENCY: 4.2ms | LOCKED: 7/7</span
-                >
-              </div>
-
-              <div class="roster-container">
-                <div class="roster-header">
-                  <span style="color: var(--text-primary); font-weight: 700"
-                    >LIVE TRACK ROSTER (src/tracker.py → src/guidance.py)</span
-                  >
-                  <span
-                    id="threatAlertBanner"
-                    style="color: var(--amber-primary)"
-                    >PRIORITY INTERCEPT: #TRK-106 MISSILE</span
-                  >
-                </div>
-                <div class="roster-scroll">
-                  <table class="roster-table">
-                    <thead>
-                      <tr>
-                        <th>TRACK ID</th>
-                        <th>CLASS</th>
-                        <th>CONF</th>
-                        <th>SCALE / RANGE</th>
-                        <th>VELOCITY</th>
-                        <th>BEARING (AZ/EL)</th>
-                        <th>THREAT</th>
-                        <th>GUIDANCE STATUS</th>
-                      </tr>
-                    </thead>
-                    <tbody id="rosterBody"></tbody>
-                  </table>
-                </div>
-              </div>
-            </div>
+          <div class='callout reveal'>
+            <span class='callout-k'>Scope boundary</span>
+            <p>
+              <strong>PEREGRIN detects and triages; it does not shoot.</strong> Guidance law, fire control and C2
+              hand-off are deliberately absent from v0.3. The pipeline stops at an annotated frame and a threat label,
+              which is exactly what the current evidence supports.
+            </p>
           </div>
         </div>
       </section>
 
-      <!-- 3. EMPIRICAL VALIDATION & PROGRESSION MATRIX -->
-      <section id="telemetry" class="dossier-section">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="section-code">
-                SECTION 02 // EMPIRICAL VALIDATION LOG (9,248 IMAGES • 14,527
-                INSTANCES)
-              </div>
-              <h2 class="section-heading">
-                Training Progression &amp; Per-Class Detection Matrix
-              </h2>
-            </div>
-            <p class="section-summary">
-              All checkpoints were evaluated on the unified validation split
-              including 2,600 long-range DUT Anti-UAV sequences. Fine-tuning at
-              960px increased drone recall by +10.3 percentage points (+17.1%
-              relative) while preserving baseline aircraft and helicopter
-              precision.
+      <section id='validation'>
+        <div class='wrap'>
+          <div class='sec-head reveal'>
+            <p class='sec-code'>Section 03 // Empirical validation &mdash; 9,248 val images &middot; 14,527 instances</p>
+            <h2>Where the model is strong &mdash; and where it is not</h2>
+            <p class='sec-sum'>
+              These are validation-set metrics for the shipped checkpoint and its two predecessors, all measured on the
+              same held-out split of 9,248 images and 14,527 instances. The weakest class is named here rather than
+              buried: bird recall is 0.563, bird mAP50-95 is 0.297 and missile mAP50-95 is 0.476. The v0.3 fine-tune
+              buys drone recall at the cost of overall mAP &mdash; 0.834 against v0.2's 0.851 &mdash; and both
+              checkpoints ship, so the trade-off stays reversible.
             </p>
           </div>
 
-          <div class="telemetry-grid">
-            <div style="display: flex; flex-direction: column; gap: 1.25rem">
-              <!-- Checkpoint Progression Table -->
-              <div class="data-block">
-                <div class="block-title-bar">
-                  <span
-                    >CHECKPOINT PROGRESSION (RTX 3050 Ti LAPTOP GPU • FP16
-                    AMP)</span
-                  >
-                  <span style="color: var(--emerald-nominal)"
-                    >DELTA: v0.1 → v0.2</span
-                  >
-                </div>
-                <div class="roster-scroll">
-                  <table class="metrics-table">
-                    <thead>
-                      <tr>
-                        <th>CHECKPOINT</th>
-                        <th>mAP50</th>
-                        <th>ALL R</th>
-                        <th>DRONE P</th>
-                        <th>DRONE R</th>
-                        <th>DRONE mAP50</th>
-                        <th>mAP50-95</th>
-                        <th>INFER</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>v0.1.0-alpha (640px)</td>
-                        <td>0.830</td>
-                        <td>0.781</td>
-                        <td>0.906</td>
-                        <td>0.602</td>
-                        <td>0.662</td>
-                        <td>0.415</td>
-                        <td>2.4ms</td>
-                      </tr>
-                      <tr>
-                        <td>v0.2-dut (640px)</td>
-                        <td>0.845</td>
-                        <td>0.790</td>
-                        <td>0.932</td>
-                        <td>0.650</td>
-                        <td>0.715</td>
-                        <td>0.446</td>
-                        <td>1.9ms</td>
-                      </tr>
-                      <tr>
-                        <td class="num-highlight">v0.2.0-alpha (960px)</td>
-                        <td class="num-highlight">0.851</td>
-                        <td class="num-highlight">0.804</td>
-                        <td class="num-highlight">0.935</td>
-                        <td class="num-highlight">0.705</td>
-                        <td class="num-highlight">0.763</td>
-                        <td class="num-highlight">0.497</td>
-                        <td class="num-highlight">4.2ms</td>
-                      </tr>
-                      <tr>
-                        <td>NET IMPROVEMENT</td>
-                        <td class="num-gain">+0.021</td>
-                        <td class="num-gain">+0.023</td>
-                        <td class="num-gain">+0.029</td>
-                        <td class="num-gain">+0.103</td>
-                        <td class="num-gain">+0.101</td>
-                        <td class="num-gain">+0.082</td>
-                        <td>238 FPS</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
+          <div class='prog-grid reveal'>
+            <article class='prog-card'>
+              <h3>v0.1.0-alpha</h3>
+              <p class='prog-sub'>640px &middot; baseline</p>
+              <div class='prog-big'><b>0.830</b><span>mAP50</span></div>
+              <div class='prog-list'>
+                <div><span>Recall</span><b>0.781</b></div>
+                <div><span>Drone recall</span><b>0.602</b></div>
+                <div><span>Drone mAP50</span><b>0.662</b></div>
+                <div><span>Inference</span><b>2.4 ms</b></div>
               </div>
+            </article>
+            <article class='prog-card'>
+              <h3>v0.2.0-alpha</h3>
+              <p class='prog-sub'>960px &middot; vs v0.1 &middot; previous</p>
+              <div class='prog-big'><b>0.851</b><span>mAP50</span></div>
+              <div class='prog-list'>
+                <div><span>Recall</span><b>0.804 <span class='delta-up'>+0.023</span></b></div>
+                <div><span>Drone recall</span><b>0.705 <span class='delta-up'>+0.103</span></b></div>
+                <div><span>Drone mAP50</span><b>0.763 <span class='delta-up'>+0.101</span></b></div>
+                <div><span>Inference</span><b>4.2 ms</b></div>
+              </div>
+            </article>
+            <article class='prog-card now'>
+              <h3>v0.3.0-alpha</h3>
+              <p class='prog-sub'>960px &middot; vs v0.2 &middot; shipped</p>
+              <div class='prog-big'><b>0.834</b><span>mAP50</span></div>
+              <div class='prog-list'>
+                <div><span>Recall</span><b>0.781 <span class='delta-down'>-0.023</span></b></div>
+                <div><span>Drone recall</span><b>0.723 <span class='delta-up'>+0.018</span></b></div>
+                <div><span>Drone mAP50</span><b>0.766 <span class='delta-up'>+0.003</span></b></div>
+                <div><span>Inference</span><b>93 ms CPU</b></div>
+              </div>
+            </article>
+          </div>
+          <p class='ctl-hint'>
+            All three checkpoints re-measured on the same 9,248-image validation split. Latency for v0.1 and v0.2 was measured on
+            an RTX 3050 Ti (FP16); v0.3 was re-validated on a CPU-only host, so its figure is CPU.
+          </p>
 
-              <!-- 5-Class Breakdown Table -->
-              <div class="data-block">
-                <div class="block-title-bar">
-                  <span>v0.2.0-alpha PER-CLASS VALIDATION BREAKDOWN</span>
-                  <span style="color: var(--text-secondary)"
-                    >FUSED: 121 LAYERS / 2.39M PARAMS</span
-                  >
-                </div>
-                <div class="roster-scroll">
-                  <table class="metrics-table">
-                    <thead>
-                      <tr>
-                        <th>CLASS</th>
-                        <th>IMAGES</th>
-                        <th>INSTANCES</th>
-                        <th>PRECISION</th>
-                        <th>RECALL</th>
-                        <th>mAP50</th>
-                        <th>mAP50-95</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td class="num-highlight">0: drone</td>
-                        <td>5,941</td>
-                        <td>7,047</td>
-                        <td>0.935</td>
-                        <td class="num-highlight">0.705</td>
-                        <td class="num-highlight">0.763</td>
-                        <td>0.497</td>
-                      </tr>
-                      <tr>
-                        <td>1: bird</td>
-                        <td>663</td>
-                        <td>4,113</td>
-                        <td>0.752</td>
-                        <td>0.644</td>
-                        <td>0.706</td>
-                        <td>0.323</td>
-                      </tr>
-                      <tr>
-                        <td>2: airplane</td>
-                        <td>1,331</td>
-                        <td>1,704</td>
-                        <td>0.942</td>
-                        <td>0.881</td>
-                        <td>0.933</td>
-                        <td>0.807</td>
-                      </tr>
-                      <tr>
-                        <td>3: helicopter</td>
-                        <td>660</td>
-                        <td>720</td>
-                        <td>0.945</td>
-                        <td>0.982</td>
-                        <td>0.985</td>
-                        <td>0.746</td>
-                      </tr>
-                      <tr>
-                        <td>4: missile</td>
-                        <td>653</td>
-                        <td>943</td>
-                        <td>0.824</td>
-                        <td>0.807</td>
-                        <td>0.868</td>
-                        <td>0.500</td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
+          <div class='inspector reveal'>
+            <div class='insp-list' role='tablist' aria-label='Per-class metrics'>
+              <button class='insp-btn active' type='button' role='tab' data-cls='drone' aria-selected='true'><b>Drone</b><span>mAP50 0.766</span></button>
+              <button class='insp-btn' type='button' role='tab' data-cls='bird' aria-selected='false'><b>Bird</b><span>mAP50 0.663</span></button>
+              <button class='insp-btn' type='button' role='tab' data-cls='airplane' aria-selected='false'><b>Airplane</b><span>mAP50 0.925</span></button>
+              <button class='insp-btn' type='button' role='tab' data-cls='helicopter' aria-selected='false'><b>Helicopter</b><span>mAP50 0.977</span></button>
+              <button class='insp-btn' type='button' role='tab' data-cls='missile' aria-selected='false'><b>Missile</b><span>mAP50 0.836</span></button>
             </div>
-
-            <!-- Interactive Comparative Bar Chart -->
-            <div class="data-block">
-              <div class="block-title-bar">
-                <span>PER-CLASS METRIC INSPECTOR</span>
-                <div
-                  class="segmented-ctrl"
-                  role="group"
-                  aria-label="Chart Metric Selector"
-                >
-                  <button
-                    class="seg-btn chart-metric-btn active"
-                    data-metric="map50"
-                    type="button"
-                  >
-                    mAP50
-                  </button>
-                  <button
-                    class="seg-btn chart-metric-btn"
-                    data-metric="recall"
-                    type="button"
-                  >
-                    RECALL
-                  </button>
-                  <button
-                    class="seg-btn chart-metric-btn"
-                    data-metric="precision"
-                    type="button"
-                  >
-                    PRECISION
-                  </button>
-                  <button
-                    class="seg-btn chart-metric-btn"
-                    data-metric="map5095"
-                    type="button"
-                  >
-                    mAP50-95
-                  </button>
+            <div class='insp-panel' role='tabpanel' aria-live='polite'>
+              <div class='insp-head'>
+                <h3 id='inspTitle'>Drone</h3>
+                <span class='insp-meta' id='inspMeta'>5,941 images &middot; 7,047 instances &middot; threat HIGH</span>
+              </div>
+              <p class='insp-note' id='inspNote'>
+                The class that matters most for counter-UAS. Recall climbed from 0.602 (v0.1) to 0.705 (v0.2) and to
+                0.723 with the v0.3 DUT fine-tune, and its mAP50-95 of 0.505 is the best of the three checkpoints.
+              </p>
+              <div class='bars'>
+                <div class='bar-row'>
+                  <span class='bar-k'>Precision</span>
+                  <div class='bar-track'><div class='bar-fill' id='barP'></div></div>
+                  <span class='bar-val' id='valP'>0.904</span>
+                </div>
+                <div class='bar-row'>
+                  <span class='bar-k'>Recall</span>
+                  <div class='bar-track'><div class='bar-fill' id='barR'></div></div>
+                  <span class='bar-val' id='valR'>0.723</span>
+                </div>
+                <div class='bar-row'>
+                  <span class='bar-k'>mAP50</span>
+                  <div class='bar-track'><div class='bar-fill' id='barM'></div></div>
+                  <span class='bar-val' id='valM'>0.766</span>
+                </div>
+                <div class='bar-row'>
+                  <span class='bar-k'>mAP50-95</span>
+                  <div class='bar-track'><div class='bar-fill' id='barX'></div></div>
+                  <span class='bar-val' id='valX'>0.505</span>
                 </div>
               </div>
-
-              <div class="chart-canvas-wrap">
-                <canvas id="benchmarkChart"></canvas>
-              </div>
-
-              <p id="chartCaption" class="chart-note">
-                <strong>mAP@50 Distribution:</strong> Rotary-wing (0.985) and
-                fixed-wing (0.933) maintain near-ceiling accuracy while
-                small-target drone mAP@50 reaches 0.763 across 7,047 validation
-                instances.
-              </p>
             </div>
           </div>
+
+          <details class='table-toggle reveal'>
+            <summary>Full per-class validation table &mdash; v0.3.0-alpha</summary>
+            <div class='roster-scroll'>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope='col'>Class</th>
+                    <th scope='col'>Images</th>
+                    <th scope='col'>Instances</th>
+                    <th scope='col'>Precision</th>
+                    <th scope='col'>Recall</th>
+                    <th scope='col'>mAP50</th>
+                    <th scope='col'>mAP50-95</th>
+                    <th scope='col'>Threat</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td class='t-cls'>drone</td><td>5,941</td><td>7,047</td><td>0.904</td><td>0.723</td><td>0.766</td><td>0.505</td><td>HIGH</td></tr>
+                  <tr><td class='t-cls'>bird</td><td>663</td><td>4,113</td><td>0.747</td><td>0.563</td><td>0.663</td><td>0.297</td><td>IGNORE</td></tr>
+                  <tr><td class='t-cls'>airplane</td><td>1,331</td><td>1,704</td><td>0.901</td><td>0.889</td><td>0.925</td><td>0.784</td><td>LOW</td></tr>
+                  <tr><td class='t-cls'>helicopter</td><td>660</td><td>720</td><td>0.919</td><td>0.982</td><td>0.977</td><td>0.738</td><td>MEDIUM</td></tr>
+                  <tr><td class='t-cls'>missile</td><td>653</td><td>943</td><td>0.819</td><td>0.747</td><td>0.836</td><td>0.476</td><td>CRITICAL</td></tr>
+                  <tr><td class='t-cls'>all</td><td>9,248</td><td>14,527</td><td>0.858</td><td>0.781</td><td>0.834</td><td>0.560</td><td>&mdash;</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class='ctl-hint'>
+              For reference, v0.2.0-alpha on the same split: all 0.880 / 0.804 / 0.851 / 0.575 &middot; drone 0.935 /
+              0.705 / 0.763 / 0.497 &middot; bird 0.752 / 0.644 / 0.706 / 0.323 &middot; missile 0.824 / 0.807 / 0.868 /
+              0.500.
+            </p>
+          </details>
         </div>
       </section>
 
-      <!-- 4. DETERMINISTIC PROCESSING PIPELINE -->
-      <section id="architecture" class="dossier-section">
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="section-code">
-                SECTION 03 // DETERMINISTIC MODULE ARCHITECTURE
-              </div>
-              <h2 class="section-heading">
-                End-to-End Frame Processing &amp; Latency Budget
-              </h2>
-            </div>
-            <p class="section-summary">
-              Every optical frame traverses six synchronous Python modules with
-              a total inference pipeline budget of 4.8ms per 960×960 frame on
-              local NVIDIA CUDA hardware.
+      <section id='deploy'>
+        <div class='wrap'>
+          <div class='sec-head reveal'>
+            <p class='sec-code'>Section 04 // Run it yourself</p>
+            <h2>From clone to console in three commands</h2>
+            <p class='sec-sum'>
+              Python 3.10+, a CUDA GPU (CPU works, just slower) and nothing else. Inference makes no outbound network
+              calls, so the stack runs on a host with no route to the internet.
             </p>
           </div>
-
-          <div class="signal-flow">
-            <div class="stage-box stage-hot">
-              <span class="stage-index">01 // ACQUISITION</span>
-              <div class="stage-file">src/detector.py</div>
-              <p class="stage-desc">
-                Letterboxes raw EO/IR frames to 960×960 and executes FP16
-                YOLO26n forward pass (5.4 GFLOPs) across 5 aerial classes.
-              </p>
-              <span class="stage-budget">0.3ms pre + 4.2ms infer</span>
-            </div>
-
-            <div class="stage-box">
-              <span class="stage-index">02 // ASSOCIATION</span>
-              <div class="stage-file">src/tracker.py</div>
-              <p class="stage-desc">
-                ByteTrack multi-object tracker links high- and low-confidence
-                detections via Kalman motion prediction to prevent ID switches.
-              </p>
-              <span class="stage-budget">0.3ms post + association</span>
-            </div>
-
-            <div class="stage-box">
-              <span class="stage-index">03 // PRIORITIZATION</span>
-              <div class="stage-file">src/threat_engine.py</div>
-              <p class="stage-desc">
-                Computes composite threat score from class lethality weight,
-                bounding-box expansion rate, and optical center proximity.
-              </p>
-              <span class="stage-budget">CRITICAL / HIGH / LOW</span>
-            </div>
-
-            <div class="stage-box">
-              <span class="stage-index">04 // INTERCEPT</span>
-              <div class="stage-file">src/guidance.py</div>
-              <p class="stage-desc">
-                Calculates proportional navigation line-of-sight rate, predicted
-                lead point, and time-to-closest-approach (TTC).
-              </p>
-              <span class="stage-budget">Lead vector &amp; TTC (s)</span>
-            </div>
-
-            <div class="stage-box">
-              <span class="stage-index">05 // OVERLAY &amp; LOG</span>
-              <div class="stage-file">src/hud_renderer.py</div>
-              <p class="stage-desc">
-                Renders tactical reticle, track vectors, and engagement status
-                while committing structured records via src/telemetry.py.
-              </p>
-              <span class="stage-budget">SQLite / JSON persistence</span>
-            </div>
-
-            <div class="stage-box stage-hot">
-              <span class="stage-index">06 // C2 CONSOLE</span>
-              <div class="stage-file">dashboard/app.py</div>
-              <p class="stage-desc">
-                Local Streamlit command interface providing live video stream,
-                confidence override, track roster, and offline replay.
-              </p>
-              <span class="stage-budget">100% air-gapped local UI</span>
-            </div>
+          <div class='tabs reveal' role='tablist' aria-label='Install presets'>
+            <button class='tab-btn active' type='button' data-tab='linux' role='tab' aria-selected='true'>Linux / macOS</button>
+            <button class='tab-btn' type='button' data-tab='windows' role='tab' aria-selected='false'>Windows</button>
+            <button class='tab-btn' type='button' data-tab='verify' role='tab' aria-selected='false'>Verify + console</button>
           </div>
+          <div class='code-wrap reveal'>
+            <button class='copy-btn' id='btnCopyCli' type='button'>Copy</button>
+            <pre><code id='cliCode'># Clone repository and initialize the Python virtual environment
+git clone https://github.com/elukit/PEREGRIN.git
+cd PEREGRIN
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -r requirements-ui.txt</code></pre>
+          </div>
+          <p class='cli-explain' id='cliExplain'>
+            Creates an isolated .venv, then installs Ultralytics YOLO, OpenCV, ByteTrack dependencies and the Streamlit
+            console. Nothing else is fetched at runtime.
+          </p>
         </div>
       </section>
 
-      <!-- 5. LOCAL OFFLINE DEPLOYMENT & VERIFICATION -->
-      <section
-        id="deployment"
-        class="dossier-section"
-        style="border-bottom: none"
-      >
-        <div class="container">
-          <div class="section-head">
-            <div>
-              <div class="section-code">
-                SECTION 04 // LOCAL EXECUTION &amp; VERIFICATION
-              </div>
-              <h2 class="section-heading">
-                Offline Environment Setup &amp; Test Suite
-              </h2>
-            </div>
-            <p class="section-summary">
-              Select your host environment below to inspect the exact commands
-              for installing dependencies, verifying CUDA/schema integrity via
-              pytest, and launching the C2 console.
-            </p>
+      <section id='repo'>
+        <div class='wrap'>
+          <div class='sec-head reveal'>
+            <p class='sec-code'>Section 05 // Repository map</p>
+            <h2>Thirteen files that explain the whole system</h2>
+            <p class='sec-sum'>No dead modules, no duplicated checkpoints. If a file exists, it is imported or it is evidence.</p>
           </div>
-
-          <div class="deploy-panel">
-            <div class="deploy-tabs">
-              <div
-                class="segmented-ctrl"
-                role="group"
-                aria-label="Deployment Command Selector"
-              >
-                <button
-                  class="seg-btn cli-tab-btn active"
-                  data-tab="linux"
-                  type="button"
-                >
-                  LINUX (MINT / UBUNTU)
-                </button>
-                <button
-                  class="seg-btn cli-tab-btn"
-                  data-tab="windows"
-                  type="button"
-                >
-                  WINDOWS (POWERSHELL)
-                </button>
-                <button
-                  class="seg-btn cli-tab-btn"
-                  data-tab="verify"
-                  type="button"
-                >
-                  PYTEST &amp; C2 CONSOLE
-                </button>
-              </div>
-
-              <button id="btnCopyCli" class="btn btn-amber" type="button">
-                COPY COMMANDS
-              </button>
-            </div>
-
-            <pre id="cliCodeBlock" class="cli-output"></pre>
-            <div id="cliExplanation" class="cli-explain"></div>
+          <div class='repo-grid reveal'>
+            <div class='repo-item'><span class='repo-path'>src/detector.py</span><span class='repo-desc'>Detection, ByteTrack association, threat triage and the OpenCV HUD. The entire runtime.</span></div>
+            <div class='repo-item'><span class='repo-path'>dashboard/app.py</span><span class='repo-desc'>Streamlit C2 console: frame upload or webcam, annotated view, track roster, model card.</span></div>
+            <div class='repo-item'><span class='repo-path'>configs/default.yaml</span><span class='repo-desc'>Weights, image size, thresholds, training schedule, class map and video source.</span></div>
+            <div class='repo-item'><span class='repo-path'>scripts/train.py</span><span class='repo-desc'>Fine-tune wrapper around Ultralytics using the hyperparameters from the config.</span></div>
+            <div class='repo-item'><span class='repo-path'>scripts/prepare_dataset.py</span><span class='repo-desc'>Merges the aerial datasets into one YOLO-format tree with a unified data.yaml.</span></div>
+            <div class='repo-item'><span class='repo-path'>scripts/ingest_dut_anti_uav.py</span><span class='repo-desc'>Converts the DUT anti-UAV archive into the unified label schema.</span></div>
+            <div class='repo-item'><span class='repo-path'>models/peregrin_v0.3-alpha.pt</span><span class='repo-desc'>Shipped 960px checkpoint, 5.3 MB. DUT fine-tune, 25 epochs, cosine LR. Loaded by default.</span></div>
+            <div class='repo-item'><span class='repo-path'>models/peregrin_v0.2-alpha.pt</span><span class='repo-desc'>Previous 960px checkpoint, kept so the v0.3 fine-tune can be compared against it.</span></div>
+            <div class='repo-item'><span class='repo-path'>models/peregrin_v0.1-alpha.pt</span><span class='repo-desc'>Baseline 640px checkpoint, kept so the resolution jump can be reproduced.</span></div>
+            <div class='repo-item'><span class='repo-path'>tests/test_pipeline.py</span><span class='repo-desc'>Four checks: artifacts present, class schema, inference smoke test, Streamlit render.</span></div>
+            <div class='repo-item'><span class='repo-path'>runs/detect/peregrin_v03_dut/</span><span class='repo-desc'>Training curves, confusion matrix and batch previews from the DUT fine-tune.</span></div>
+            <div class='repo-item'><span class='repo-path'>docs/index.html</span><span class='repo-desc'>This page. One file, no build step, no tracking scripts.</span></div>
+            <div class='repo-item'><span class='repo-path'>README.md &middot; CHANGELOG.md</span><span class='repo-desc'>Quick start and the rename/version history, including what changed at 960px.</span></div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- FOOTER -->
-    <footer class="dossier-footer">
-      <div class="container footer-row">
-        <div>
-          PEREGRIN // REV v0.2.0-alpha • UNIFIED DATASET: 51,032 IMAGES (33,915
-          TRAIN / 9,248 VAL / 7,869 TEST)
+    <footer>
+      <div class='wrap foot-inner'>
+        <div class='foot-meta'>
+          PEREGRIN v0.3.0-alpha &middot; Counter-UAS optical detection &amp; threat triage<br />
+          yolo26n fine-tune &middot; 5 classes &middot; 51,032 frames &middot; air-gapped by design
         </div>
-        <div>
-          <a
-            href="https://github.com/elukit/PEREGRIN"
-            target="_blank"
-            rel="noopener noreferrer"
-            >github.com/elukit/PEREGRIN</a
-          >
+        <div class='foot-links'>
+          <a href='https://github.com/elukit/PEREGRIN' target='_blank' rel='noopener'>GitHub</a>
+          <a href='#console'>Console</a>
+          <a href='#top'>Top</a>
         </div>
       </div>
     </footer>
-
-    <!-- ==========================================================================
-       DETERMINISTIC EO/IR SENSOR SIMULATION & EMPIRICAL BENCHMARK ENGINE
-       ========================================================================== -->
     <script>
       (function () {
-        "use strict";
+        'use strict';
 
-        /* ------------------------------------------------------------------------
-         A. ELECTRO-OPTICAL / IR SENSOR VIEWPORT & TRACK ENGINE
-         ------------------------------------------------------------------------ */
-        const canvas = document.getElementById("sensorCanvas");
-        const ctx = canvas.getContext("2d");
+        var REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const btnModelV01 = document.getElementById("btnModelV01");
-        const btnModelV02 = document.getElementById("btnModelV02");
-        const btnPaletteEo = document.getElementById("btnPaletteEo");
-        const btnPaletteIr = document.getElementById("btnPaletteIr");
-        const sliderConf = document.getElementById("sliderConf");
-        const labelConf = document.getElementById("labelConf");
-        const btnInjectUav = document.getElementById("btnInjectUav");
-
-        const sensorStatusNote = document.getElementById("sensorStatusNote");
-        const frameMetricsReadout = document.getElementById(
-          "frameMetricsReadout",
-        );
-        const threatAlertBanner = document.getElementById("threatAlertBanner");
-        const rosterBody = document.getElementById("rosterBody");
-
-        const sim = {
-          checkpoint: "v0.2", // "v0.1" (640px) vs "v0.2" (960px)
-          palette: "EO", // "EO" (Daylight) vs "IR" (White-Hot Thermal)
-          confThreshold: 0.3,
-          nextTrackNum: 108,
-          lastTimestamp: performance.now(),
-          popupFlashTimer: 0,
-          tracks: [],
+        /* THREAT_LEVELS in src/detector.py, converted from BGR to hex.
+           missile (0,0,255) drone (0,140,255) helicopter (0,215,255)
+           airplane (255,180,0) bird (0,200,80) */
+        var THREAT = {
+          missile: { level: 'CRITICAL', hex: '#FF0000', rank: 0 },
+          drone: { level: 'HIGH', hex: '#FF8C00', rank: 1 },
+          helicopter: { level: 'MEDIUM', hex: '#FFD700', rank: 2 },
+          airplane: { level: 'LOW', hex: '#00B4FF', rank: 3 },
+          bird: { level: 'IGNORE', hex: '#50C800', rank: 4 },
         };
 
-        function initScenarioTracks() {
-          sim.tracks = [
-            {
-              id: "TRK-101",
-              cls: "drone",
-              subtype: "MICRO-UAV (14px)",
-              x: 0.21,
-              y: 0.44,
-              vx: 0.036,
-              vy: -0.005,
-              sizePx: 14,
-              rangeM: 740,
-              velMs: 17,
-              azDeg: 318.4,
-              elDeg: 4.2,
-              confV01: 0.22,
-              confV02: 0.74,
-              threatBase: "HIGH",
-              isSmallDistant: true,
-            },
-            {
-              id: "TRK-102",
-              cls: "drone",
-              subtype: "QUAD-RECON (25px)",
-              x: 0.63,
-              y: 0.38,
-              vx: -0.048,
-              vy: 0.012,
-              sizePx: 25,
-              rangeM: 360,
-              velMs: 21,
-              azDeg: 24.8,
-              elDeg: 9.6,
-              confV01: 0.64,
-              confV02: 0.91,
-              threatBase: "HIGH",
-              isSmallDistant: false,
-            },
-            {
-              id: "TRK-103",
-              cls: "bird",
-              subtype: "AVIAN CLUTTER",
-              x: 0.44,
-              y: 0.29,
-              vx: 0.029,
-              vy: -0.009,
-              sizePx: 17,
-              rangeM: 420,
-              velMs: 11,
-              azDeg: 354.1,
-              elDeg: 14.0,
-              confV01: 0.56,
-              confV02: 0.73,
-              threatBase: "NOMINAL",
-              isSmallDistant: false,
-            },
-            {
-              id: "TRK-104",
-              cls: "helicopter",
-              subtype: "ROTARY-WING",
-              x: 0.79,
-              y: 0.22,
-              vx: -0.042,
-              vy: 0.003,
-              sizePx: 42,
-              rangeM: 980,
-              velMs: 56,
-              azDeg: 41.2,
-              elDeg: 18.5,
-              confV01: 0.94,
-              confV02: 0.98,
-              threatBase: "NOMINAL",
-              isSmallDistant: false,
-            },
-            {
-              id: "TRK-105",
-              cls: "airplane",
-              subtype: "FIXED-WING",
-              x: 0.15,
-              y: 0.16,
-              vx: 0.062,
-              vy: 0.002,
-              sizePx: 46,
-              rangeM: 1520,
-              velMs: 118,
-              azDeg: 304.0,
-              elDeg: 22.1,
-              confV01: 0.91,
-              confV02: 0.94,
-              threatBase: "NOMINAL",
-              isSmallDistant: false,
-            },
-            {
-              id: "TRK-106",
-              cls: "missile",
-              subtype: "INBOUND CRUISE",
-              x: 0.88,
-              y: 0.48,
-              vx: -0.125,
-              vy: 0.032,
-              sizePx: 28,
-              rangeM: 490,
-              velMs: 210,
-              azDeg: 52.7,
-              elDeg: 3.8,
-              confV01: 0.8,
-              confV02: 0.88,
-              threatBase: "CRITICAL",
-              isSmallDistant: false,
-            },
-            {
-              id: "TRK-107",
-              cls: "drone",
-              subtype: "HORIZON LOITER (13px)",
-              x: 0.52,
-              y: 0.54,
-              vx: 0.025,
-              vy: -0.004,
-              sizePx: 13,
-              rangeM: 810,
-              velMs: 14,
-              azDeg: 3.5,
-              elDeg: 1.9,
-              confV01: 0.19,
-              confV02: 0.69,
-              threatBase: "HIGH",
-              isSmallDistant: true,
-            },
-          ];
-        }
+        var CHECKPOINTS = {
+          'v0.1': { label: 'v0.1.0-alpha', px: 640, latency: '2.4 ms', recall: '0.602', map: '0.662', spec: '640x640', dev: 'GPU' },
+          'v0.2': { label: 'v0.2.0-alpha', px: 960, latency: '4.2 ms', recall: '0.705', map: '0.763', spec: '960x960', dev: 'GPU' },
+          'v0.3': { label: 'v0.3.0-alpha', px: 960, latency: '93 ms', recall: '0.723', map: '0.766', spec: '960x960', dev: 'CPU' },
+        };
 
-        function injectPopupUav() {
-          const fromLeft = Math.random() > 0.5;
-          const idStr = `TRK-${sim.nextTrackNum++}`;
-          sim.tracks.unshift({
-            id: idStr,
-            cls: "drone",
-            subtype: "POP-UP FPV (16px)",
-            x: fromLeft ? 0.08 : 0.92,
-            y: 0.51 + (Math.random() - 0.5) * 0.08,
-            vx: (fromLeft ? 1 : -1) * 0.082,
-            vy: -0.014,
-            sizePx: 16,
-            rangeM: 430,
-            velMs: 34,
-            azDeg: fromLeft ? 298.0 : 61.5,
-            elDeg: 2.4,
-            confV01: 0.24,
-            confV02: 0.81,
-            threatBase: "HIGH",
-            isSmallDistant: true,
-            isPopup: true,
-          });
-          if (sim.tracks.length > 10) {
-            sim.tracks.pop();
+        var STAGES = ['ACQUIRE', 'ASSOCIATE', 'TRIAGE', 'RENDER'];
+
+        var SEED = [
+          { num: 101, cls: 'drone', x: 0.16, y: 0.33, vx: 0.02, vy: 0.004, size: 0.012, c01: 0.26, c02: 0.38, c03: 0.47, rot: 0.4, wob: 1.1, amp: 0.004, phase: 0.3, base: 2180, vel: 12 },
+          { num: 102, cls: 'missile', x: 0.3, y: 0.2, vx: 0.075, vy: 0.03, size: 0.026, c01: 0.88, c02: 0.93, c03: 0.94, rot: -0.5, wob: 0.4, amp: 0.002, phase: 1.7, base: 940, vel: 210 },
+          { num: 103, cls: 'helicopter', x: 0.62, y: 0.42, vx: -0.014, vy: -0.002, size: 0.045, c01: 0.91, c02: 0.97, c03: 0.97, rot: 0.1, wob: 0.7, amp: 0.003, phase: 2.4, base: 720, vel: 48 },
+          { num: 104, cls: 'bird', x: 0.78, y: 0.5, vx: -0.026, vy: 0.006, size: 0.02, c01: 0.72, c02: 0.79, c03: 0.8, rot: 0.2, wob: 3.2, amp: 0.008, phase: 0.9, base: 380, vel: 16 },
+          { num: 105, cls: 'airplane', x: 0.44, y: 0.13, vx: 0.038, vy: 0.001, size: 0.034, c01: 0.84, c02: 0.9, c03: 0.91, rot: 0, wob: 0.3, amp: 0.001, phase: 3.1, base: 4200, vel: 95 },
+          { num: 106, cls: 'drone', x: 0.88, y: 0.28, vx: -0.03, vy: 0.01, size: 0.022, c01: 0.58, c02: 0.74, c03: 0.79, rot: 0.7, wob: 1.6, amp: 0.005, phase: 4.2, base: 860, vel: 18 },
+          { num: 107, cls: 'drone', x: 0.06, y: 0.36, vx: 0.016, vy: 0.002, size: 0.01, c01: 0.19, c02: 0.34, c03: 0.44, rot: 0.3, wob: 0.9, amp: 0.003, phase: 5, base: 2640, vel: 11 },
+        ];
+
+        var sim = {
+          ckpt: 'v0.3',
+          palette: 'EO',
+          conf: 0.3,
+          frozen: false,
+          t: 0,
+          stage: 0,
+          stageTs: 0,
+          injected: 0,
+          event: '',
+          tracks: SEED.map(function (t) {
+            return Object.assign({}, t);
+          }),
+        };
+
+        var canvas = document.getElementById('sensorCanvas');
+        var ctx = canvas ? canvas.getContext('2d') : null;
+        var W = 0;
+        var H = 0;
+        var DPR = 1;
+        var ridgeA = [];
+        var ridgeB = [];
+
+        function buildRidge() {
+          ridgeA = [];
+          ridgeB = [];
+          for (var i = 0; i <= 64; i++) {
+            var u = i / 64;
+            ridgeA.push(0.5 + 0.32 * Math.sin(u * 9.1) + 0.16 * Math.sin(u * 23.7 + 1.3));
+            ridgeB.push(0.5 + 0.36 * Math.sin(u * 6.3 + 2.1) + 0.14 * Math.sin(u * 17.3));
           }
-          sim.popupFlashTimer = 2.4;
         }
 
-        function resizeSensorCanvas() {
-          const parent = canvas.parentElement;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.max(1, Math.floor(parent.clientWidth * dpr));
-          canvas.height = Math.max(1, Math.floor(parent.clientHeight * dpr));
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        function resize() {
+          if (!canvas) return;
+          var rect = canvas.getBoundingClientRect();
+          DPR = Math.min(window.devicePixelRatio || 1, 2);
+          W = Math.max(320, Math.round(rect.width));
+          H = Math.max(180, Math.round(rect.height));
+          canvas.width = Math.round(W * DPR);
+          canvas.height = Math.round(H * DPR);
+          ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+          if (!ridgeA.length) buildRidge();
         }
 
-        function drawAircraftGlyph(ctx, cls, cx, cy, size, strokeColor) {
+        function evaluate() {
+          return sim.tracks.map(function (tr) {
+            var base = sim.ckpt === 'v0.3' ? tr.c03 : sim.ckpt === 'v0.2' ? tr.c02 : tr.c01;
+            var jitter = Math.sin(sim.t * 1.7 + tr.phase) * 0.015;
+            var conf = Math.max(0.01, Math.min(0.99, base + jitter));
+            return { tr: tr, conf: conf, detected: conf >= sim.conf };
+          });
+        }
+
+        function step(dt) {
+          sim.t += dt;
+          for (var i = 0; i < sim.tracks.length; i++) {
+            var tr = sim.tracks[i];
+            tr.x += tr.vx * dt;
+            tr.y += tr.vy * dt;
+            if (tr.x > 1.08) tr.x = -0.08;
+            if (tr.x < -0.08) tr.x = 1.08;
+            if (tr.y > 0.95) tr.y = 0.06;
+            if (tr.y < 0.05) tr.y = 0.94;
+          }
+        }
+
+        function drawScene(ir) {
+          var horizon = H * 0.62;
+          var g = ctx.createLinearGradient(0, 0, 0, H);
+          if (ir) {
+            g.addColorStop(0, '#080a09');
+            g.addColorStop(0.55, '#151817');
+            g.addColorStop(1, '#050706');
+          } else {
+            g.addColorStop(0, '#132029');
+            g.addColorStop(0.42, '#36474a');
+            g.addColorStop(0.62, '#8d6f4a');
+            g.addColorStop(1, '#23251f');
+          }
+          ctx.fillStyle = g;
+          ctx.fillRect(0, 0, W, H);
+
+          if (!ir) {
+            var glow = ctx.createRadialGradient(W * 0.72, horizon, 0, W * 0.72, horizon, W * 0.5);
+            glow.addColorStop(0, 'rgba(255,198,124,0.34)');
+            glow.addColorStop(1, 'rgba(255,198,124,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, W, H);
+          }
+
+          function ridge(arr, amp, color) {
+            ctx.beginPath();
+            ctx.moveTo(0, H);
+            for (var i = 0; i < arr.length; i++) {
+              ctx.lineTo((i / (arr.length - 1)) * W, horizon - arr[i] * amp);
+            }
+            ctx.lineTo(W, H);
+            ctx.closePath();
+            ctx.fillStyle = color;
+            ctx.fill();
+          }
+          ridge(ridgeA, H * 0.09, ir ? '#101312' : '#2a3230');
+          ridge(ridgeB, H * 0.055, ir ? '#191d1b' : '#1a211f');
+
+          var gg = ctx.createLinearGradient(0, horizon, 0, H);
+          gg.addColorStop(0, ir ? 'rgba(20,24,22,0.9)' : 'rgba(30,32,26,0.92)');
+          gg.addColorStop(1, ir ? 'rgba(5,7,6,0.98)' : 'rgba(12,15,13,0.98)');
+          ctx.fillStyle = gg;
+          ctx.fillRect(0, horizon, W, H - horizon);
+
           ctx.save();
-          ctx.translate(cx, cy);
-          ctx.strokeStyle = strokeColor;
-          ctx.lineWidth = 1.5;
-
-          if (cls === "drone") {
-            const r = size * 0.34;
+          ctx.globalAlpha = ir ? 0.05 : 0.07;
+          ctx.strokeStyle = ir ? '#eef2ef' : '#dfe7e2';
+          ctx.lineWidth = 1;
+          var stepY = Math.max(16, H * 0.05);
+          for (var k = 0; k < 8; k++) {
+            var y = horizon + Math.pow(k / 8, 1.8) * (H - horizon);
             ctx.beginPath();
-            ctx.moveTo(-r, -r);
-            ctx.lineTo(r, r);
-            ctx.moveTo(r, -r);
-            ctx.lineTo(-r, r);
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
             ctx.stroke();
-            [
-              [-r, -r],
-              [r, -r],
-              [-r, r],
-              [r, r],
-            ].forEach(([rx, ry]) => {
-              ctx.beginPath();
-              ctx.arc(rx, ry, Math.max(2, size * 0.12), 0, Math.PI * 2);
-              ctx.stroke();
-            });
-          } else if (cls === "bird") {
-            const w = size * 0.36;
+          }
+          for (var m = -6; m <= 6; m++) {
             ctx.beginPath();
-            ctx.moveTo(-w, 0);
-            ctx.quadraticCurveTo(-w * 0.35, -w * 0.6, 0, 0);
-            ctx.quadraticCurveTo(w * 0.35, -w * 0.6, w, 0);
-            ctx.stroke();
-          } else if (cls === "helicopter") {
-            const w = size * 0.42;
-            ctx.beginPath();
-            ctx.ellipse(0, 2, w * 0.55, w * 0.26, 0, 0, Math.PI * 2);
-            ctx.moveTo(-w, -w * 0.34);
-            ctx.lineTo(w, -w * 0.34);
-            ctx.moveTo(0, -w * 0.34);
-            ctx.lineTo(0, -w * 0.1);
-            ctx.stroke();
-          } else if (cls === "airplane") {
-            const w = size * 0.46;
-            ctx.beginPath();
-            ctx.moveTo(-w, 0);
-            ctx.lineTo(w, 0);
-            ctx.moveTo(-w * 0.12, -w * 0.45);
-            ctx.lineTo(w * 0.12, 0);
-            ctx.lineTo(-w * 0.12, w * 0.45);
-            ctx.stroke();
-          } else if (cls === "missile") {
-            const w = size * 0.44;
-            ctx.beginPath();
-            ctx.moveTo(-w, 0);
-            ctx.lineTo(w, 0);
-            ctx.moveTo(-w * 0.72, -w * 0.24);
-            ctx.lineTo(-w * 0.45, 0);
-            ctx.lineTo(-w * 0.72, w * 0.24);
+            ctx.moveTo(W / 2 + m * (W / 12), horizon);
+            ctx.lineTo(W / 2 + m * (W / 3), H);
             ctx.stroke();
           }
           ctx.restore();
         }
 
-        let lastRosterUpdate = 0;
-
-        function stepSensorLoop(now) {
-          const dt = Math.min(0.05, (now - sim.lastTimestamp) / 1000);
-          sim.lastTimestamp = now;
-          if (sim.popupFlashTimer > 0) {
-            sim.popupFlashTimer = Math.max(0, sim.popupFlashTimer - dt);
-          }
-
-          const w = canvas.parentElement.clientWidth;
-          const h = canvas.parentElement.clientHeight;
-          const isIr = sim.palette === "IR";
-
-          // 1. Matte EO or White-Hot IR Terrain/Sky Backdrop (No decorative gradients)
-          ctx.fillStyle = isIr ? "#141615" : "#111714";
-          ctx.fillRect(0, 0, w, h);
-
-          const horizonY = Math.floor(h * 0.64);
-          ctx.fillStyle = isIr ? "#1d201e" : "#0b0f0d";
-          ctx.fillRect(0, horizonY, w, h - horizonY);
-
-          // Ridgeline silhouette
-          ctx.strokeStyle = isIr ? "#4c5450" : "#2c3530";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(0, horizonY);
-          ctx.lineTo(w * 0.18, horizonY - 12);
-          ctx.lineTo(w * 0.36, horizonY - 4);
-          ctx.lineTo(w * 0.58, horizonY - 16);
-          ctx.lineTo(w * 0.81, horizonY - 6);
-          ctx.lineTo(w, horizonY - 11);
-          ctx.stroke();
-
-          // MIL-STD Azimuth Pitch Ladder & Optical Crosshair
-          const cx = w * 0.5;
-          const cy = h * 0.5;
-          ctx.strokeStyle = isIr
-            ? "rgba(228, 231, 229, 0.28)"
-            : "rgba(224, 159, 62, 0.28)";
+        function drawOverlay(ir) {
+          ctx.save();
+          ctx.strokeStyle = ir ? 'rgba(238,242,239,0.07)' : 'rgba(224,159,62,0.08)';
           ctx.lineWidth = 1;
-          ctx.beginPath();
-          // Center gates
-          ctx.moveTo(cx - 46, cy);
-          ctx.lineTo(cx - 14, cy);
-          ctx.moveTo(cx + 14, cy);
-          ctx.lineTo(cx + 46, cy);
-          ctx.moveTo(cx, cy - 42);
-          ctx.lineTo(cx, cy - 12);
-          ctx.moveTo(cx, cy + 12);
-          ctx.lineTo(cx, cy + 42);
-          // Pitch ticks
-          [-70, -35, 35, 70].forEach((offsetY) => {
-            ctx.moveTo(cx - 18, cy + offsetY);
-            ctx.lineTo(cx + 18, cy + offsetY);
-          });
-          ctx.stroke();
-
-          // Top Azimuth Tape
-          ctx.fillStyle = isIr ? "#d4d8d6" : "#9aa59f";
-          ctx.font = "600 10px 'JetBrains Mono', monospace";
-          const bearings = [
-            "300°",
-            "315°",
-            "330°",
-            "345°",
-            "000° N",
-            "015°",
-            "030°",
-            "045°",
-            "060°",
-          ];
-          bearings.forEach((deg, idx) => {
-            const bx = ((idx + 0.5) / bearings.length) * w;
-            ctx.fillText(deg, bx - 14, 18);
+          for (var x = 0; x <= W; x += 64) {
             ctx.beginPath();
-            ctx.moveTo(bx, 22);
-            ctx.lineTo(bx, 27);
+            ctx.moveTo(x + 0.5, 0);
+            ctx.lineTo(x + 0.5, H);
             ctx.stroke();
-          });
+          }
+          for (var y = 0; y <= H; y += 64) {
+            ctx.beginPath();
+            ctx.moveTo(0, y + 0.5);
+            ctx.lineTo(W, y + 0.5);
+            ctx.stroke();
+          }
+          var cx = W / 2;
+          var cy = H / 2;
+          ctx.strokeStyle = ir ? 'rgba(238,242,239,0.28)' : 'rgba(224,159,62,0.3)';
+          ctx.beginPath();
+          ctx.moveTo(cx - 16, cy + 0.5);
+          ctx.lineTo(cx - 5, cy + 0.5);
+          ctx.moveTo(cx + 5, cy + 0.5);
+          ctx.lineTo(cx + 16, cy + 0.5);
+          ctx.moveTo(cx + 0.5, cy - 16);
+          ctx.lineTo(cx + 0.5, cy - 5);
+          ctx.moveTo(cx + 0.5, cy + 5);
+          ctx.lineTo(cx + 0.5, cy + 16);
+          ctx.stroke();
+          ctx.restore();
+        }
 
-          // 2. Update & Render Aerial Contacts
-          const evaluatedTracks = [];
-
-          sim.tracks.forEach((tr) => {
-            tr.x += tr.vx * dt;
-            tr.y += tr.vy * dt;
-
-            if (tr.x < 0.05 || tr.x > 0.95) tr.vx *= -1;
-            if (tr.y < 0.12 || tr.y > 0.59) tr.vy *= -1;
-
-            tr.azDeg = (300 + tr.x * 120) % 360;
-            tr.elDeg = Math.max(0.5, (0.64 - tr.y) * 42);
-
-            const px = tr.x * w;
-            const py = tr.y * h;
-            const conf = sim.checkpoint === "v0.2" ? tr.confV02 : tr.confV01;
-            const isLocked = conf >= sim.confThreshold;
-
-            let boxColor = "#38a169"; // nominal emerald
-            if (tr.cls === "missile") boxColor = "#d64545";
-            else if (tr.cls === "drone") boxColor = "#e09f3e";
-
-            const glyphColor = isIr
-              ? "#f4f6f5"
-              : isLocked
-                ? boxColor
-                : "rgba(154, 165, 159, 0.36)";
-
-            drawAircraftGlyph(ctx, tr.cls, px, py, tr.sizePx, glyphColor);
-
-            if (isLocked) {
-              const half = Math.max(13, tr.sizePx * 0.65);
-              const bx = px - half;
-              const by = py - half;
-              const bw = half * 2;
-              const bh = half * 2;
-
-              ctx.strokeStyle = boxColor;
-              ctx.lineWidth = 1.5;
-              ctx.strokeRect(bx, by, bw, bh);
-
-              // Proportional Navigation Lead Vector
-              const leadX = px + tr.vx * 320;
-              const leadY = py + tr.vy * 320;
+        function drawGlyph(cls, s, color) {
+          ctx.strokeStyle = color;
+          ctx.fillStyle = color;
+          ctx.lineWidth = Math.max(1, s * 0.17);
+          ctx.lineCap = 'round';
+          if (cls === 'drone') {
+            ctx.beginPath();
+            ctx.moveTo(-s, -s);
+            ctx.lineTo(s, s);
+            ctx.moveTo(s, -s);
+            ctx.lineTo(-s, s);
+            ctx.stroke();
+            var pts = [[-s, -s], [s, -s], [-s, s], [s, s]];
+            for (var i = 0; i < 4; i++) {
               ctx.beginPath();
-              ctx.moveTo(px, py);
-              ctx.lineTo(leadX, leadY);
+              ctx.arc(pts[i][0], pts[i][1], s * 0.42, 0, Math.PI * 2);
               ctx.stroke();
-
-              if (tr.cls === "drone" || tr.cls === "missile") {
-                ctx.strokeRect(leadX - 3, leadY - 3, 6, 6);
-              }
-
-              // Crisp Telemetry Tag
-              const labelText = `${tr.id} ${tr.cls.toUpperCase()} ${conf.toFixed(2)}`;
-              ctx.font = "600 10px 'JetBrains Mono', monospace";
-              const tw = ctx.measureText(labelText).width + 8;
-              ctx.fillStyle = "#0a0d0b";
-              ctx.fillRect(bx, by - 16, tw, 14);
-              ctx.strokeStyle = boxColor;
-              ctx.lineWidth = 1;
-              ctx.strokeRect(bx, by - 16, tw, 14);
-              ctx.fillStyle = boxColor;
-              ctx.fillText(labelText, bx + 4, by - 6);
-            } else {
-              // Unacquired sub-threshold contact marker
-              ctx.font = "500 10px 'JetBrains Mono', monospace";
-              ctx.fillStyle = "rgba(154, 165, 159, 0.55)";
-              ctx.fillText(
-                `MISS [${conf.toFixed(2)} < ${sim.confThreshold.toFixed(2)}]`,
-                px + 10,
-                py + 4,
-              );
             }
+          } else if (cls === 'bird') {
+            ctx.beginPath();
+            ctx.moveTo(-s, 0);
+            ctx.quadraticCurveTo(-s * 0.45, -s * 0.95, 0, -s * 0.2);
+            ctx.quadraticCurveTo(s * 0.45, -s * 0.95, s, 0);
+            ctx.stroke();
+          } else if (cls === 'airplane') {
+            ctx.beginPath();
+            ctx.moveTo(0, -s * 0.95);
+            ctx.lineTo(s * 0.32, s * 0.18);
+            ctx.lineTo(-s * 0.32, s * 0.18);
+            ctx.closePath();
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(0, -s);
+            ctx.lineTo(0, s * 0.85);
+            ctx.stroke();
+          } else if (cls === 'helicopter') {
+            ctx.beginPath();
+            ctx.ellipse(0, s * 0.15, s * 0.55, s * 0.32, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(-s * 0.5, s * 0.15);
+            ctx.lineTo(-s * 1.25, s * 0.3);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(-s * 1.05, s * 0.95);
+            ctx.lineTo(s * 1.05, s * 0.95);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(0, s * 0.45);
+            ctx.lineTo(0, s * 0.9);
+            ctx.stroke();
+          } else {
+            ctx.beginPath();
+            ctx.moveTo(s * 1.1, 0);
+            ctx.lineTo(-s * 0.55, -s * 0.3);
+            ctx.lineTo(-s * 0.85, 0);
+            ctx.lineTo(-s * 0.55, s * 0.3);
+            ctx.closePath();
+            ctx.fill();
+            ctx.beginPath();
+            ctx.moveTo(-s * 0.85, 0);
+            ctx.lineTo(-s * 1.6 - Math.sin(sim.t * 22) * s * 0.3, 0);
+            ctx.stroke();
+          }
+        }
 
-            evaluatedTracks.push({
-              ...tr,
-              conf,
-              isLocked,
-            });
+        function cornerBox(x, y, w, h, col, dashed) {
+          ctx.save();
+          ctx.strokeStyle = col;
+          ctx.lineWidth = 1.5;
+          if (dashed) {
+            ctx.setLineDash([3, 3]);
+            ctx.globalAlpha = 0.5;
+            ctx.strokeRect(x + 0.5, y + 0.5, w, h);
+          } else {
+            var c = Math.min(10, w * 0.28);
+            ctx.beginPath();
+            ctx.moveTo(x, y + c);
+            ctx.lineTo(x, y);
+            ctx.lineTo(x + c, y);
+            ctx.moveTo(x + w - c, y);
+            ctx.lineTo(x + w, y);
+            ctx.lineTo(x + w, y + c);
+            ctx.moveTo(x + w, y + h - c);
+            ctx.lineTo(x + w, y + h);
+            ctx.lineTo(x + w - c, y + h);
+            ctx.moveTo(x + c, y + h);
+            ctx.lineTo(x, y + h);
+            ctx.lineTo(x, y + h - c);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        function drawLabel(text, x, y, col, dim) {
+          ctx.save();
+          ctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace';
+          var w = ctx.measureText(text).width + 9;
+          var ly = y - 15 < 2 ? y + 5 : y - 15;
+          ctx.fillStyle = 'rgba(8,11,9,0.82)';
+          ctx.fillRect(x, ly, w, 13);
+          ctx.strokeStyle = col;
+          ctx.globalAlpha = dim ? 0.32 : 0.85;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x + 0.5, ly + 0.5, w - 1, 12);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = dim ? 'rgba(154,165,159,0.75)' : col;
+          ctx.fillText(text, x + 4.5, ly + 10);
+          ctx.restore();
+        }
+
+        function drawTrack(e, ir) {
+          var tr = e.tr;
+          var cx = tr.x * W;
+          var cy = (tr.y + Math.sin(sim.t * tr.wob + tr.phase) * tr.amp) * H;
+          var s = Math.max(7, tr.size * H * 1.5);
+          var meta = THREAT[tr.cls];
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate(tr.rot + Math.sin(sim.t * 0.6 + tr.phase) * 0.06);
+          drawGlyph(tr.cls, s, ir ? '#eef2ef' : '#080b09');
+          ctx.restore();
+
+          var half = s * 1.85 + 7;
+          var text =
+            '#' + tr.num + ' ' + tr.cls.toUpperCase() + ' ' + e.conf.toFixed(2) +
+            (e.detected ? ' [' + meta.level + ']' : ' BELOW');
+          if (e.detected) {
+            cornerBox(cx - half, cy - half, half * 2, half * 2, meta.hex, false);
+            drawLabel(text, cx - half, cy - half, meta.hex, false);
+          } else {
+            cornerBox(cx - half, cy - half, half * 2, half * 2, '#9aa59f', true);
+            drawLabel(text, cx - half, cy - half, '#9aa59f', true);
+          }
+        }
+
+        function drawSweep(ir) {
+          if (REDUCED) return;
+          var y = ((sim.t * 0.11) % 1) * H;
+          var g = ctx.createLinearGradient(0, y - 26, 0, y + 2);
+          g.addColorStop(0, 'rgba(224,159,62,0)');
+          g.addColorStop(1, ir ? 'rgba(238,242,239,0.13)' : 'rgba(224,159,62,0.16)');
+          ctx.fillStyle = g;
+          ctx.fillRect(0, y - 26, W, 28);
+        }
+
+        function drawWatermark(ir) {
+          ctx.save();
+          ctx.font = '600 9px "JetBrains Mono", ui-monospace, monospace';
+          ctx.fillStyle = ir ? 'rgba(238,242,239,0.42)' : 'rgba(224,159,62,0.5)';
+          ctx.fillText('PEREGRIN // ' + (ir ? 'IR WHITE-HOT' : 'EO DAYLIGHT') + ' // SYNTHETIC SCENE', 12, H - 12);
+          ctx.textAlign = 'right';
+          ctx.fillText('NOT LIVE FOOTAGE', W - 12, H - 12);
+          ctx.restore();
+        }
+
+        function draw() {
+          if (!ctx || !W || !H) return;
+          var ir = sim.palette === 'IR';
+          drawScene(ir);
+          drawOverlay(ir);
+          var ev = evaluate();
+          ev.sort(function (a, b) {
+            return a.detected === b.detected ? 0 : a.detected ? 1 : -1;
           });
+          for (var i = 0; i < ev.length; i++) drawTrack(ev[i], ir);
+          drawSweep(ir);
+          drawWatermark(ir);
+        }
+        /* ------------------------------------------------------------ UI refs */
+        function $(id) {
+          return document.getElementById(id);
+        }
 
-          // 3. Pop-up UAV Threat Escalation Banner inside Viewport
-          if (sim.popupFlashTimer > 0) {
-            ctx.fillStyle = "rgba(214, 69, 69, 0.92)";
-            ctx.fillRect(14, 36, 330, 24);
-            ctx.fillStyle = "#ffffff";
-            ctx.font = "700 11px 'JetBrains Mono', monospace";
-            ctx.fillText(
-              "ALERT // POP-UP MICRO-UAV DETECTED ON SECTOR 04",
-              22,
-              52,
+        var el = {
+          legend: $('legendList'),
+          roster: $('rosterBody'),
+          rosterMeta: $('rosterMeta'),
+          roLatency: $('roLatency'),
+          roLatencySub: $('roLatencySub'),
+          roDetected: $('roDetected'),
+          roDetectedSub: $('roDetectedSub'),
+          roConf: $('roConf'),
+          roStage: $('roStage'),
+          roStageSub: $('roStageSub'),
+          statusNote: $('statusNote'),
+          ckptHint: $('ckptHint'),
+          feedLabel: $('feedLabel'),
+          feedSpec: $('feedSpec'),
+          labelConf: $('labelConf'),
+          slider: $('sliderConf'),
+        };
+
+        function fmt(n) {
+          return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        /* -------------------------------------------------------------- legend */
+        function buildLegend() {
+          if (!el.legend) return;
+          var order = ['missile', 'drone', 'helicopter', 'airplane', 'bird'];
+          var html = '';
+          for (var i = 0; i < order.length; i++) {
+            var t = THREAT[order[i]];
+            html +=
+              '<div class="legend-chip"><span class="legend-swatch" style="background:' + t.hex + '"></span>' +
+              '<span class="legend-level" style="color:' + t.hex + '">' + t.level + '</span>' +
+              '<span class="legend-class">' + order[i] + '</span></div>';
+          }
+          html += '<p class="ctl-hint" style="margin-top:.5rem">Dashed outline = below confidence threshold, so not a detection.</p>';
+          el.legend.innerHTML = html;
+        }
+
+        /* -------------------------------------------------------------- roster */
+        function renderRoster(ev, det) {
+          if (!el.roster) return;
+          ev.sort(function (a, b) {
+            if (a.detected !== b.detected) return a.detected ? -1 : 1;
+            var ra = THREAT[a.tr.cls].rank;
+            var rb = THREAT[b.tr.cls].rank;
+            if (ra !== rb) return ra - rb;
+            return b.conf - a.conf;
+          });
+          var html = '';
+          for (var i = 0; i < ev.length; i++) {
+            var e = ev[i];
+            var tr = e.tr;
+            var meta = THREAT[tr.cls];
+            var az = Math.round(20 + tr.x * 140) % 360;
+            var elev = Math.round((0.55 - tr.y) * 70);
+            var range = Math.round(tr.base * (0.92 + 0.08 * Math.sin(sim.t * 0.1 + tr.phase)));
+            html +=
+              '<tr' + (e.detected ? '' : ' class="row-dim"') + '>' +
+              '<td class="t-id">#' + tr.num + '</td>' +
+              '<td class="t-cls">' + tr.cls + '</td>' +
+              '<td><div class="conf-cell"><div class="conf-track"><div class="conf-fill" style="width:' +
+              Math.round(e.conf * 100) + '%"></div></div><span>' + e.conf.toFixed(2) + '</span></div></td>' +
+              '<td>' + fmt(range) + ' m</td>' +
+              '<td>' + tr.vel + ' m/s</td>' +
+              '<td>' + String(az).padStart(3, '0') + '&deg; / ' + (elev >= 0 ? '+' : '') + elev + '&deg;</td>' +
+              '<td><span class="threat-chip" style="color:' + meta.hex + '">' + meta.level + '</span></td>' +
+              '<td>' + (e.detected ? 'LOCKED' : 'BELOW CONF') + '</td>' +
+              '</tr>';
+          }
+          el.roster.innerHTML = html;
+          if (el.rosterMeta) el.rosterMeta.textContent = ev.length + ' tracks \u00b7 ' + det + ' above threshold';
+        }
+
+        function renderReadouts(det) {
+          var ck = CHECKPOINTS[sim.ckpt];
+          if (el.roLatency) el.roLatency.textContent = ck.latency;
+          if (el.roLatencySub) el.roLatencySub.textContent = 'v' + sim.ckpt.slice(1) + ' \u00b7 ' + ck.px + 'px \u00b7 ' + ck.dev;
+          if (el.roDetected) el.roDetected.textContent = det + ' / ' + sim.tracks.length;
+          if (el.roDetectedSub) el.roDetectedSub.textContent = 'conf >= ' + sim.conf.toFixed(2);
+          if (el.roConf) el.roConf.textContent = sim.conf.toFixed(2);
+          if (el.roStage) el.roStage.textContent = STAGES[sim.stage];
+          if (el.roStageSub) el.roStageSub.textContent = 'step ' + (sim.stage + 1) + ' of 4';
+        }
+
+        function buildNote(det) {
+          if (sim.frozen) return 'FRAME FROZEN \u2014 pipeline paused. Boxes and roster hold the last evaluated frame.';
+          if (sim.event) return sim.event;
+          var ck = CHECKPOINTS[sim.ckpt];
+          var ev = evaluate();
+          var below = [];
+          for (var i = 0; i < ev.length; i++) {
+            if (!ev[i].detected) below.push('#' + ev[i].tr.num);
+          }
+          if (sim.ckpt === 'v0.1') {
+            return (
+              'ACTIVE ' + ck.label + ' (640px) \u2014 ' + det + ' of ' + ev.length + ' tracks above ' +
+              sim.conf.toFixed(2) + '. Below threshold: ' + (below.length ? below.join(', ') : 'none') +
+              '. The two horizon micro-UAVs are exactly what the 960px checkpoint recovers.'
             );
           }
-
-          // Bottom Sensor Telemetry Strip
-          const lockedCount = evaluatedTracks.filter((t) => t.isLocked).length;
-          const latencyStr =
-            sim.checkpoint === "v0.2" ? "4.2ms (960px)" : "2.4ms (640px)";
-          ctx.fillStyle = "#0a0d0b";
-          ctx.fillRect(0, h - 24, w, 24);
-          ctx.strokeStyle = "#2c3530";
-          ctx.beginPath();
-          ctx.moveTo(0, h - 24);
-          ctx.lineTo(w, h - 24);
-          ctx.stroke();
-
-          ctx.fillStyle = "#e09f3e";
-          ctx.font = "600 10px 'JetBrains Mono', monospace";
-          ctx.fillText(
-            `SENSOR: ${sim.palette === "IR" ? "IR-WHOT THERMAL" : "EO-DAYLIGHT OPTICAL"}  |  MODEL: ${sim.checkpoint}.0-alpha  |  INFER: ${latencyStr}`,
-            12,
-            h - 8,
-          );
-
-          frameMetricsReadout.textContent = `LATENCY: ${latencyStr} | LOCKED: ${lockedCount}/${evaluatedTracks.length}`;
-
-          if (now - lastRosterUpdate > 200) {
-            lastRosterUpdate = now;
-            renderRosterTable(evaluatedTracks);
+          if (sim.conf > 0.35) {
+            return (
+              'Threshold raised to ' + sim.conf.toFixed(2) + ' \u2014 ' + det + ' of ' + ev.length + ' tracks remain' +
+              (below.length ? '; ' + below.join(', ') + ' dropped out.' : '.')
+            );
           }
-
-          requestAnimationFrame(stepSensorLoop);
+          if (sim.conf < 0.25) {
+            return (
+              'Threshold lowered to ' + sim.conf.toFixed(2) + ' \u2014 ' + det + ' of ' + ev.length +
+              ' tracks pass. Lower thresholds trade false alarms for recall.'
+            );
+          }
+          if (sim.palette === 'IR') {
+            return 'IR WHITE-HOT \u2014 thermal polarity only. Detection, IDs and triage are identical to EO; only the render changes.';
+          }
+          return (
+            'ACTIVE ' + ck.label + ' (' + ck.px + 'px) \u2014 ' + det + ' of ' + ev.length + ' tracks above ' +
+            sim.conf.toFixed(2) + '. #101 and #107 are the horizon micro-UAVs that v0.1 drops.'
+          );
         }
 
-        function renderRosterTable(tracks) {
-          const order = { CRITICAL: 0, HIGH: 1, NOMINAL: 2 };
-          const sorted = [...tracks].sort((a, b) => {
-            if (a.isLocked !== b.isLocked) return a.isLocked ? -1 : 1;
-            return order[a.threatBase] - order[b.threatBase];
+        function refresh() {
+          var ev = evaluate();
+          var det = 0;
+          for (var i = 0; i < ev.length; i++) {
+            if (ev[i].detected) det++;
+          }
+          renderRoster(ev, det);
+          renderReadouts(det);
+          if (el.statusNote) el.statusNote.textContent = buildNote(det);
+        }
+
+        /* ------------------------------------------------------------ controls */
+        function setCkpt(key) {
+          sim.ckpt = key;
+          sim.event = '';
+          var btns = { 'v0.1': $('btnV01'), 'v0.2': $('btnV02'), 'v0.3': $('btnV03') };
+          for (var k in btns) {
+            if (!btns[k]) continue;
+            btns[k].classList.toggle('active', k === key);
+            btns[k].setAttribute('aria-pressed', k === key ? 'true' : 'false');
+          }
+          var ck = CHECKPOINTS[key];
+          if (el.ckptHint) el.ckptHint.textContent = ck.label + ' \u00b7 ' + ck.px + 'px \u00b7 drone recall ' + ck.recall + ' \u00b7 drone mAP50 ' + ck.map;
+          if (el.feedSpec) el.feedSpec.textContent = ck.spec.replace('x', '\u00d7') + ' \u00b7 ' + (ck.dev === 'CPU' ? 'CPU' : 'FP16');
+          refresh();
+        }
+
+        function setPalette(key) {
+          sim.palette = key;
+          sim.event = '';
+          var a = $('btnEo');
+          var b = $('btnIr');
+          if (a && b) {
+            a.classList.toggle('active', key === 'EO');
+            b.classList.toggle('active', key === 'IR');
+            a.setAttribute('aria-pressed', key === 'EO' ? 'true' : 'false');
+            b.setAttribute('aria-pressed', key === 'IR' ? 'true' : 'false');
+          }
+          if (el.feedLabel) {
+            el.feedLabel.textContent = key === 'IR'
+              ? 'IR feed \u00b7 white-hot \u00b7 simulated scene'
+              : 'EO feed \u00b7 daylight \u00b7 simulated scene';
+          }
+          refresh();
+        }
+
+        function injectUav() {
+          sim.injected += 1;
+          var num = 200 + sim.injected;
+          var fromLeft = Math.random() < 0.5;
+          sim.tracks.push({
+            num: num,
+            cls: 'drone',
+            x: fromLeft ? -0.06 : 1.06,
+            y: 0.22 + Math.random() * 0.3,
+            vx: (fromLeft ? 1 : -1) * (0.055 + Math.random() * 0.04),
+            vy: (Math.random() - 0.5) * 0.02,
+            size: 0.018 + Math.random() * 0.012,
+            c01: 0.52 + Math.random() * 0.1,
+            c02: 0.78 + Math.random() * 0.12,
+            c03: 0.82 + Math.random() * 0.12,
+            rot: fromLeft ? 0.3 : 2.8,
+            wob: 1.4,
+            amp: 0.005,
+            phase: Math.random() * 6,
+            base: 620,
+            vel: 22,
           });
-
-          const topThreat = sorted.find(
-            (t) =>
-              t.isLocked &&
-              (t.threatBase === "CRITICAL" || t.threatBase === "HIGH"),
-          );
-          if (topThreat) {
-            const ttc = (topThreat.rangeM / topThreat.velMs).toFixed(1);
-            threatAlertBanner.textContent = `PRIORITY INTERCEPT: #${topThreat.id} ${topThreat.cls.toUpperCase()} (TTC ${ttc}s)`;
-            threatAlertBanner.style.color =
-              topThreat.threatBase === "CRITICAL" ? "#d64545" : "#e09f3e";
-          } else {
-            threatAlertBanner.textContent =
-              "PRIORITY INTERCEPT: NO HOSTILE LOCKS ABOVE THRESHOLD";
-            threatAlertBanner.style.color = "#9aa59f";
-          }
-
-          rosterBody.innerHTML = sorted
-            .map((t) => {
-              const ttc = (t.rangeM / t.velMs).toFixed(1);
-              const threatLabel = t.isLocked ? t.threatBase : "DROPPED";
-              const guidanceText = !t.isLocked
-                ? `DROPPED (< ${sim.confThreshold.toFixed(2)} CONF)`
-                : t.cls === "missile" || t.cls === "drone"
-                  ? `PN LEAD LOCK • TTC ${ttc}s`
-                  : "TRACKING ONLY (NON-HOSTILE)";
-
-              return `
-              <tr class="${t.isLocked ? "" : "row-dropped"}">
-                <td style="font-weight: 700; color: ${t.isLocked ? "#e4e7e5" : "#65726b"};">${t.id}</td>
-                <td>${t.cls.toUpperCase()} <span style="color: var(--text-muted);">(${t.subtype})</span></td>
-                <td>${t.conf.toFixed(2)}</td>
-                <td>${t.sizePx}px / ${t.rangeM}m</td>
-                <td>${t.velMs} m/s</td>
-                <td>${t.azDeg.toFixed(1)}° / +${t.elDeg.toFixed(1)}°</td>
-                <td><span class="status-tag tag-${threatLabel}">${threatLabel}</span></td>
-                <td>${guidanceText}</td>
-              </tr>
-            `;
-            })
-            .join("");
+          sim.event =
+            'POP-UP UAV #' + num + ' injected from the ' + (fromLeft ? 'west' : 'east') +
+            ' at 620 m, 22 m/s. Classified drone, tagged ' + THREAT.drone.level + '.';
+          refresh();
         }
 
-        /* ------------------------------------------------------------------------
-         B. EMPIRICAL BENCHMARK BAR CHART (CANVAS)
-         ------------------------------------------------------------------------ */
-        const chartCanvas = document.getElementById("benchmarkChart");
-        const chartCtx = chartCanvas.getContext("2d");
-        const chartCaption = document.getElementById("chartCaption");
-        const chartMetricBtns = document.querySelectorAll(".chart-metric-btn");
+        function toggleFreeze() {
+          sim.frozen = !sim.frozen;
+          var btn = $('btnFreeze');
+          if (btn) btn.textContent = sim.frozen ? 'Resume feed' : 'Freeze frame';
+          refresh();
+        }
 
-        const BENCHMARK_DATA = {
-          map50: {
-            title: "mAP@50",
-            values: [0.763, 0.706, 0.933, 0.985, 0.868],
-            note: "mAP@50 Distribution: Rotary-wing (0.985) and fixed-wing (0.933) maintain near-ceiling accuracy while small-target drone mAP@50 reaches 0.763 across 7,047 validation instances.",
+        /* ---------------------------------------------------------- class bars */
+        var METRICS = {
+          drone: {
+            title: 'Drone', p: 0.904, r: 0.723, m: 0.766, x: 0.505, imgs: '5,941', inst: '7,047', threat: 'HIGH',
+            note: 'The class that matters most for counter-UAS. Recall climbed from 0.602 (v0.1) to 0.705 (v0.2) and to 0.723 with the v0.3 DUT fine-tune; its mAP50-95 of 0.505 is the best of the three checkpoints.'
           },
-          recall: {
-            title: "RECALL",
-            values: [0.705, 0.644, 0.881, 0.982, 0.807],
-            note: "Recall Distribution: Drone recall climbed from 0.602 (v0.1.0-alpha) to 0.705 (+10.3 pts) after DUT Anti-UAV fine-tuning at 960px input resolution.",
+          bird: {
+            title: 'Bird', p: 0.747, r: 0.563, m: 0.663, x: 0.297, imgs: '663', inst: '4,113', threat: 'IGNORE',
+            note: 'Weakest class on every measure, and the one v0.3 pays for its drone recall: bird recall fell from 0.644 to 0.563. 4,113 instances across only 663 images means heavy crowding, which is where the misses concentrate.'
           },
-          precision: {
-            title: "PRECISION",
-            values: [0.935, 0.752, 0.942, 0.945, 0.824],
-            note: "Precision Distribution: Drone precision reached 0.935, suppressing false alarms against soaring avian clutter (bird class) and horizon artifacts.",
+          airplane: {
+            title: 'Airplane', p: 0.901, r: 0.889, m: 0.925, x: 0.784, imgs: '1,331', inst: '1,704', threat: 'LOW',
+            note: 'Strong and well separated from the small-UAV classes. Recall edged up to 0.889 while box regression softened slightly to mAP50-95 0.784.'
           },
-          map5095: {
-            title: "mAP@50-95",
-            values: [0.497, 0.323, 0.807, 0.746, 0.5],
-            note: "mAP@50-95 Tight Localization: Drone bounding-box tightness improved by +8.2 percentage points over v0.1.0-alpha (0.415 → 0.497).",
+          helicopter: {
+            title: 'Helicopter', p: 0.919, r: 0.982, m: 0.977, x: 0.738, imgs: '660', inst: '720', threat: 'MEDIUM',
+            note: 'Highest recall in the model. Large, distinctive silhouettes and a small class, so treat the number with that caveat in mind.'
+          },
+          missile: {
+            title: 'Missile', p: 0.819, r: 0.747, m: 0.836, x: 0.476, imgs: '653', inst: '943', threat: 'CRITICAL',
+            note: 'Triage marks it CRITICAL even though it is not the best-detected class, and v0.3 gave up ground here: recall 0.807 to 0.747. Only 943 training instances, so the severity label is a policy choice, not a confidence claim.'
           },
         };
 
-        const CLASS_LABELS = [
-          "0: DRONE",
-          "1: BIRD",
-          "2: AIRPLANE",
-          "3: HELICOPTER",
-          "4: MISSILE",
-        ];
-        let activeChartMetric = "map50";
-
-        function drawBenchmarkChart() {
-          const parent = chartCanvas.parentElement;
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          chartCanvas.width = Math.max(1, Math.floor(parent.clientWidth * dpr));
-          chartCanvas.height = Math.max(
-            1,
-            Math.floor(parent.clientHeight * dpr),
-          );
-          chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-          const cw = parent.clientWidth;
-          const ch = parent.clientHeight;
-          const dataset = BENCHMARK_DATA[activeChartMetric];
-
-          chartCtx.clearRect(0, 0, cw, ch);
-
-          const padLeft = 104;
-          const padRight = 52;
-          const padTop = 18;
-          const padBottom = 26;
-          const plotW = cw - padLeft - padRight;
-          const plotH = ch - padTop - padBottom;
-
-          // Vertical grid ticks (0.0 to 1.0)
-          chartCtx.font = "500 10px 'JetBrains Mono', monospace";
-          for (let g = 0; g <= 4; g++) {
-            const frac = g / 4;
-            const gx = padLeft + frac * plotW;
-            chartCtx.strokeStyle = "#2c3530";
-            chartCtx.lineWidth = 1;
-            chartCtx.beginPath();
-            chartCtx.moveTo(gx, padTop);
-            chartCtx.lineTo(gx, padTop + plotH);
-            chartCtx.stroke();
-
-            chartCtx.fillStyle = "#65726b";
-            chartCtx.fillText(frac.toFixed(2), gx - 12, ch - 8);
-          }
-
-          const rowH = plotH / CLASS_LABELS.length;
-          const barH = Math.min(22, rowH * 0.54);
-
-          CLASS_LABELS.forEach((lbl, idx) => {
-            const val = dataset.values[idx];
-            const cy = padTop + idx * rowH + rowH * 0.5;
-            const bw = val * plotW;
-
-            // Row label
-            chartCtx.fillStyle = idx === 0 ? "#e09f3e" : "#e4e7e5";
-            chartCtx.font =
-              idx === 0
-                ? "700 11px 'JetBrains Mono', monospace"
-                : "500 11px 'JetBrains Mono', monospace";
-            chartCtx.fillText(lbl, 8, cy + 4);
-
-            // Track background
-            chartCtx.fillStyle = "#161b18";
-            chartCtx.fillRect(padLeft, cy - barH * 0.5, plotW, barH);
-
-            // Value bar
-            chartCtx.fillStyle =
-              idx === 0 ? "#e09f3e" : idx === 4 ? "#d64545" : "#38a169";
-            chartCtx.fillRect(padLeft, cy - barH * 0.5, bw, barH);
-
-            // Numeric readout
-            chartCtx.fillStyle = "#e4e7e5";
-            chartCtx.font = "600 11px 'JetBrains Mono', monospace";
-            chartCtx.fillText(val.toFixed(3), padLeft + bw + 8, cy + 4);
-          });
+        function setBar(barId, valId, v) {
+          var bar = $(barId);
+          var val = $(valId);
+          if (val) val.textContent = v.toFixed(3);
+          if (bar) bar.style.width = Math.round(v * 100) + '%';
         }
 
-        /* ------------------------------------------------------------------------
-         C. CLI DEPLOYMENT TABS & CLIPBOARD HANDLER
-         ------------------------------------------------------------------------ */
-        const CLI_PRESETS = {
+        function showClass(key) {
+          var m = METRICS[key];
+          if (!m) return;
+          if ($('inspTitle')) $('inspTitle').textContent = m.title;
+          if ($('inspMeta')) $('inspMeta').textContent = m.imgs + ' images \u00b7 ' + m.inst + ' instances \u00b7 threat ' + m.threat;
+          if ($('inspNote')) $('inspNote').textContent = m.note;
+          setBar('barP', 'valP', m.p);
+          setBar('barR', 'valR', m.r);
+          setBar('barM', 'valM', m.m);
+          setBar('barX', 'valX', m.x);
+          var btns = document.querySelectorAll('.insp-btn');
+          for (var i = 0; i < btns.length; i++) {
+            var on = btns[i].getAttribute('data-cls') === key;
+            btns[i].classList.toggle('active', on);
+            btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+          }
+        }
+
+        /* ------------------------------------------------------------- CLI tabs */
+        var CLI = {
           linux: {
-            code: `<span class="cli-comment"># Clone repository and initialize Python virtual environment on Linux</span>
-git clone https://github.com/elukit/PEREGRIN.git
-cd PEREGRIN
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt -r requirements-ui.txt`,
-            explain:
-              "Creates an isolated .venv environment and installs Ultralytics YOLO26n, OpenCV, ByteTrack dependencies, and the Streamlit C2 console without external cloud APIs.",
+            code: [
+              '# Clone repository and initialize the Python virtual environment',
+              'git clone https://github.com/elukit/PEREGRIN.git',
+              'cd PEREGRIN',
+              'python3 -m venv .venv',
+              'source .venv/bin/activate',
+              'pip install -r requirements.txt -r requirements-ui.txt',
+            ],
+            explain: 'Creates an isolated .venv, then installs Ultralytics YOLO, OpenCV, ByteTrack dependencies and the Streamlit console. Nothing else is fetched at runtime.',
           },
           windows: {
-            code: `<span class="cli-comment"># Clone repository and initialize Python virtual environment on Windows PowerShell</span>
-git clone https://github.com/elukit/PEREGRIN.git
-cd PEREGRIN
-python -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt -r requirements-ui.txt`,
-            explain:
-              "Activates the Windows virtual environment and installs CUDA-compatible inference and dashboard dependencies locally.",
+            code: [
+              '# Clone repository and initialize the Python virtual environment (PowerShell)',
+              'git clone https://github.com/elukit/PEREGRIN.git',
+              'cd PEREGRIN',
+              'python -m venv .venv',
+              '.\.venv\Scripts\Activate.ps1',
+              'pip install -r requirements.txt -r requirements-ui.txt',
+            ],
+            explain: 'Activates the Windows virtual environment, then installs the same CUDA-capable inference and dashboard dependencies locally.',
           },
           verify: {
-            code: `<span class="cli-comment"># 1. Verify model checkpoint, 5-class schema, and CUDA inference smoke test</span>
-pytest -v
-
-<span class="cli-comment"># 2. Launch the offline Streamlit Tactical C2 Console</span>
-streamlit run dashboard/app.py`,
-            explain:
-              "pytest -v runs all 4 automated verification checks (artifact presence, YAML class schema, end-to-end detector inference, and Streamlit UI render) before launching the live operator dashboard.",
+            code: [
+              '# 1. Verify checkpoint, class schema, inference smoke test and console render',
+              'pytest -v',
+              '',
+              '# 2. Launch the offline Streamlit C2 console',
+              'streamlit run dashboard/app.py',
+            ],
+            explain: 'pytest -v runs four checks: artifact presence, the five-class YAML schema, an end-to-end detector pass and a Streamlit render test. The console then serves on localhost only.',
           },
         };
 
-        const cliCodeBlock = document.getElementById("cliCodeBlock");
-        const cliExplanation = document.getElementById("cliExplanation");
-        const btnCopyCli = document.getElementById("btnCopyCli");
-        const cliTabBtns = document.querySelectorAll(".cli-tab-btn");
-
-        function setCliTab(tabKey) {
-          const preset = CLI_PRESETS[tabKey];
-          cliCodeBlock.innerHTML = preset.code;
-          cliExplanation.textContent = preset.explain;
-          cliTabBtns.forEach((b) => {
-            b.classList.toggle("active", b.dataset.tab === tabKey);
-          });
+        function renderCli(key) {
+          var p = CLI[key];
+          if (!p) return;
+          var code = $('cliCode');
+          if (code) {
+            code.innerHTML = p.code
+              .map(function (line) {
+                var safe = line.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+                return line.charAt(0) === '#' ? '<span class="cli-comment">' + safe + '</span>' : safe;
+              })
+              .join('\n');
+          }
+          if ($('cliExplain')) $('cliExplain').textContent = p.explain;
+          var btns = document.querySelectorAll('.tab-btn');
+          for (var i = 0; i < btns.length; i++) {
+            var on = btns[i].getAttribute('data-tab') === key;
+            btns[i].classList.toggle('active', on);
+            btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+          }
         }
 
-        /* ------------------------------------------------------------------------
-         D. EVENT BINDINGS
-         ------------------------------------------------------------------------ */
-        btnModelV01.addEventListener("click", () => {
-          sim.checkpoint = "v0.1";
-          btnModelV01.classList.add("active");
-          btnModelV02.classList.remove("active");
-          sensorStatusNote.textContent =
-            "ACTIVE CHECKPOINT: v0.1.0-alpha (640px) — Distant horizon micro-UAVs (#TRK-101, #TRK-107, pop-up UAVs) drop below confidence threshold due to 640px downsampling.";
-        });
-
-        btnModelV02.addEventListener("click", () => {
-          sim.checkpoint = "v0.2";
-          btnModelV02.classList.add("active");
-          btnModelV01.classList.remove("active");
-          sensorStatusNote.textContent =
-            "ACTIVE CHECKPOINT: v0.2.0-alpha (960px) — Sub-20px horizon micro-UAVs #TRK-101 and #TRK-107 locked with proportional intercept vectors.";
-        });
-
-        btnPaletteEo.addEventListener("click", () => {
-          sim.palette = "EO";
-          btnPaletteEo.classList.add("active");
-          btnPaletteIr.classList.remove("active");
-        });
-
-        btnPaletteIr.addEventListener("click", () => {
-          sim.palette = "IR";
-          btnPaletteIr.classList.add("active");
-          btnPaletteEo.classList.remove("active");
-        });
-
-        sliderConf.addEventListener("input", (e) => {
-          sim.confThreshold = parseFloat(e.target.value);
-          labelConf.textContent = sim.confThreshold.toFixed(2);
-        });
-
-        btnInjectUav.addEventListener("click", injectPopupUav);
-
-        chartMetricBtns.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeChartMetric = btn.dataset.metric;
-            chartMetricBtns.forEach((b) => b.classList.remove("active"));
-            btn.classList.add("active");
-            chartCaption.textContent = BENCHMARK_DATA[activeChartMetric].note;
-            drawBenchmarkChart();
-          });
-        });
-
-        cliTabBtns.forEach((btn) => {
-          btn.addEventListener("click", () => setCliTab(btn.dataset.tab));
-        });
-
-        btnCopyCli.addEventListener("click", () => {
-          const rawText = cliCodeBlock.innerText;
-          const ta = document.createElement("textarea");
-          ta.value = rawText;
+        function copyCli() {
+          var active = document.querySelector('.tab-btn.active');
+          var key = active ? active.getAttribute('data-tab') : 'linux';
+          var text = CLI[key].code.join('\n');
+          var btn = $('btnCopyCli');
+          function done(ok) {
+            if (!btn) return;
+            btn.textContent = ok ? 'Copied' : 'Select + Ctrl+C';
+            setTimeout(function () {
+              btn.textContent = 'Copy';
+            }, 1700);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              done(true);
+            }, function () {
+              done(false);
+            });
+            return;
+          }
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', 'readonly');
+          ta.style.position = 'absolute';
+          ta.style.left = '-9999px';
           document.body.appendChild(ta);
           ta.select();
-          document.execCommand("copy");
+          var ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch (err) {
+            ok = false;
+          }
           document.body.removeChild(ta);
-          btnCopyCli.textContent = "COPIED TO CLIPBOARD";
-          setTimeout(() => {
-            btnCopyCli.textContent = "COPY COMMANDS";
-          }, 1600);
-        });
+          done(ok);
+        }
 
-        window.addEventListener("resize", () => {
-          resizeSensorCanvas();
-          drawBenchmarkChart();
-        });
+        /* ----------------------------------------------------------- animation */
+        var lastTs = 0;
+        var lastUi = 0;
 
-        // Initialize
-        initScenarioTracks();
-        resizeSensorCanvas();
-        drawBenchmarkChart();
-        setCliTab("linux");
-        requestAnimationFrame(stepSensorLoop);
+        function loop(now) {
+          if (!lastTs) {
+            lastTs = now;
+            sim.stageTs = now;
+          }
+          var dt = Math.min(0.05, (now - lastTs) / 1000);
+          lastTs = now;
+          if (!sim.frozen) {
+            step(dt * (REDUCED ? 0.35 : 1));
+            if (now - sim.stageTs > 700) {
+              sim.stageTs = now;
+              sim.stage = (sim.stage + 1) % STAGES.length;
+            }
+          }
+          draw();
+          if (now - lastUi > 180) {
+            lastUi = now;
+            refresh();
+          }
+          requestAnimationFrame(loop);
+        }
+
+        /* ---------------------------------------------------------------- init */
+        buildLegend();
+
+        if (el.slider) {
+          sim.conf = parseFloat(el.slider.value) || 0.3;
+          el.slider.addEventListener('input', function () {
+            sim.conf = parseFloat(el.slider.value) || 0.3;
+            sim.event = '';
+            if (el.labelConf) el.labelConf.textContent = sim.conf.toFixed(2);
+            refresh();
+          });
+        }
+        if (el.labelConf) el.labelConf.textContent = sim.conf.toFixed(2);
+
+        if ($('btnV01')) $('btnV01').addEventListener('click', function () { setCkpt('v0.1'); });
+        if ($('btnV02')) $('btnV02').addEventListener('click', function () { setCkpt('v0.2'); });
+        if ($('btnV03')) $('btnV03').addEventListener('click', function () { setCkpt('v0.3'); });
+        if ($('btnEo')) $('btnEo').addEventListener('click', function () { setPalette('EO'); });
+        if ($('btnIr')) $('btnIr').addEventListener('click', function () { setPalette('IR'); });
+        if ($('btnInjectUav')) $('btnInjectUav').addEventListener('click', injectUav);
+        if ($('btnFreeze')) $('btnFreeze').addEventListener('click', toggleFreeze);
+        if ($('btnCopyCli')) $('btnCopyCli').addEventListener('click', copyCli);
+
+        var inspBtns = document.querySelectorAll('.insp-btn');
+        for (var ib = 0; ib < inspBtns.length; ib++) {
+          inspBtns[ib].addEventListener('click', function () {
+            showClass(this.getAttribute('data-cls'));
+          });
+        }
+        showClass('drone');
+
+        var tabBtns = document.querySelectorAll('.tab-btn');
+        for (var tb = 0; tb < tabBtns.length; tb++) {
+          tabBtns[tb].addEventListener('click', function () {
+            renderCli(this.getAttribute('data-tab'));
+          });
+        }
+        renderCli('linux');
+
+        if (canvas && ctx) {
+          resize();
+          if (window.ResizeObserver) {
+            new ResizeObserver(resize).observe(canvas);
+          } else {
+            window.addEventListener('resize', resize);
+          }
+          refresh();
+          requestAnimationFrame(loop);
+        } else {
+          refresh();
+        }
+
+        /* ---------------------------------------------- scroll + reveal effects */
+        function revealAll() {
+          var revs = document.querySelectorAll('.reveal');
+          for (var i = 0; i < revs.length; i++) revs[i].classList.add('in');
+        }
+
+        if ('IntersectionObserver' in window) {
+          var links = document.querySelectorAll('.nav a[href^="#"]');
+          var navObs = new IntersectionObserver(
+            function (entries) {
+              for (var i = 0; i < entries.length; i++) {
+                if (!entries[i].isIntersecting) continue;
+                var id = '#' + entries[i].target.id;
+                for (var j = 0; j < links.length; j++) {
+                  links[j].classList.toggle('active', links[j].getAttribute('href') === id);
+                }
+              }
+            },
+            { rootMargin: '-45% 0px -50% 0px' }
+          );
+          for (var l = 0; l < links.length; l++) {
+            var target = document.getElementById(links[l].getAttribute('href').slice(1));
+            if (target) navObs.observe(target);
+          }
+
+          var revObs = new IntersectionObserver(
+            function (entries, obs) {
+              for (var i = 0; i < entries.length; i++) {
+                if (entries[i].isIntersecting) {
+                  entries[i].target.classList.add('in');
+                  obs.unobserve(entries[i].target);
+                }
+              }
+            },
+            { threshold: 0.1 }
+          );
+          var revs = document.querySelectorAll('.reveal');
+          for (var r = 0; r < revs.length; r++) revObs.observe(revs[r]);
+        } else {
+          revealAll();
+        }
+
+        window.addEventListener('error', revealAll);
+        setTimeout(function () {
+          var top = window.innerHeight * 0.9;
+          var revs = document.querySelectorAll('.reveal:not(.in)');
+          for (var i = 0; i < revs.length; i++) {
+            if (revs[i].getBoundingClientRect().top < top) revs[i].classList.add('in');
+          }
+        }, 2500);
+
       })();
     </script>
   </body>

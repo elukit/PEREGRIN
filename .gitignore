@@ -4,9 +4,6 @@ __pycache__/
 .venv/
 venv/
 datasets/
-weights/*.pt
-weights/*.onnx
-weights/*.engine
 models/*dut*.pt
 yolo26n.pt
 assets/*.mp4
@@ -14,3 +11,4 @@ runs/
 logs/*.csv
 logs/*.db
 .DS_Store
+.mariana/

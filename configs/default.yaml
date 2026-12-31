@@ -1,6 +1,6 @@
 model:
-  base_weights: "models/aegis_v0.2-alpha.pt"
-  weights: "models/aegis_v0.2-alpha.pt"
+  base_weights: "models/peregrin_v0.3-alpha.pt"
+  weights: "models/peregrin_v0.3-alpha.pt"
   imgsz: 960
   conf_threshold: 0.30
   iou_threshold: 0.45
@@ -8,18 +8,27 @@ model:
 
 training:
   data_yaml: "datasets/aerial/unified/data.yaml"
-  epochs: 15
-  batch: 4
+  epochs: 25
+  batch: 2
   optimizer: "AdamW"
-  lr0: 0.0005
+  lr0: 0.0003
+  lrf: 0.05
+  cos_lr: true
   warmup_epochs: 1.0
   scale: 0.5
-  mosaic: 1.0
+  mosaic: 0.7
+  close_mosaic: 6
+  copy_paste: 0.15
+  erasing: 0.4
+  auto_augment: "randaugment"
   amp: true
-  workers: 4
-  patience: 6
-  project: "runs/detect/aegis_runs"
-  name: "aegis_v02_960"
+  workers: 2
+  patience: 8
+  seed: 0
+  deterministic: true
+  save_period: 1
+  project: "runs/detect/peregrin_runs"
+  name: "peregrin_v03_dut"
 
 classes:
   0: "drone"
@@ -31,4 +40,4 @@ classes:
 video:
   source: 0
   save_output: true
-  output_path: "assets/output_v0.2.mp4"
+  output_path: "assets/output_v0.3.mp4"

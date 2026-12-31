@@ -1,0 +1,11 @@
+[theme]
+base = "dark"
+primaryColor = "#e09f3e"
+backgroundColor = "#0e110f"
+secondaryBackgroundColor = "#161b18"
+textColor = "#e4e7e5"
+font = "sans serif"
+
+[browser]
+# PEREGRIN is an air-gapped tool: no usage telemetry leaves the host.
+gatherUsageStats = false

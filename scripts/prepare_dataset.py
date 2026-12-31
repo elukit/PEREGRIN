@@ -23,6 +23,15 @@ IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 def prepare_unified_dataset():
     daod_root = Path("datasets/raw_daod/DAOD")
     multi_root = Path("datasets/raw_multiclass")
+
+    missing_raw = [str(p) for p in (daod_root, multi_root) if not p.exists()]
+    if missing_raw:
+        raise FileNotFoundError(
+            "Missing raw source dataset(s): "
+            + ", ".join(missing_raw)
+            + ". Re-download DAOD / multi-UAV raw data before rebuilding the unified set "
+            "(DUT Anti-UAV frames are ingested separately by scripts/ingest_dut_anti_uav.py)."
+        )
     out_root = Path("datasets/aerial/unified")
 
     stats = Counter()
