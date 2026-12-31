@@ -4,13 +4,6 @@ All notable changes to **PEREGRIN** are documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-### Changed
-- **Project Rebrand (`aegisCUAS` → `PEREGRIN`):** Renamed the detector class to `PeregrinDetector`, renamed the release checkpoints to `models/peregrin_v0.1-alpha.pt`, `models/peregrin_v0.2-alpha.pt` and `models/peregrin_v0.3-alpha.pt`, and pointed training output at `runs/detect/peregrin_runs`.
-- **Detector Hardening (`src/detector.py`):** Added project-root config path resolution, a `weights_path` override for checkpoint switching, and automatic CPU fallback when the configured CUDA device cannot be initialised.
-- **Repository Cleanup:** Removed unused empty module stubs, archived/duplicate training runs, duplicate dataset copies and stale `aegisCUAS` checkpoint aliases; the dashboard now defaults to the checkpoint configured in `configs/default.yaml`.
-
 ## [0.3.0-alpha] - 2026-12-31
 
 ### Added
@@ -18,6 +11,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Cross-Checkpoint Validation Tables:** Per-class metrics for all three checkpoints on one split, published in `README.md` and `docs/index.html`.
 
 ### Changed
+- **Project Rebrand (`aegisCUAS` → `PEREGRIN`):** Renamed the detector class to `PeregrinDetector`, renamed the release checkpoints to `models/peregrin_v0.1-alpha.pt`, `models/peregrin_v0.2-alpha.pt` and `models/peregrin_v0.3-alpha.pt`, and pointed training output at `runs/detect/peregrin_runs`.
+- **Detector Hardening (`src/detector.py`):** Added project-root config path resolution, a `weights_path` override for checkpoint switching, and automatic CPU fallback when the configured CUDA device cannot be initialised.
+- **Repository Cleanup:** Removed unused empty module stubs, archived/duplicate training runs, duplicate dataset copies and stale `aegisCUAS` checkpoint aliases; the dashboard now defaults to the checkpoint configured in `configs/default.yaml`.
 - **Default Weights (`configs/default.yaml`, `dashboard/app.py`):** `models/peregrin_v0.3-alpha.pt` now loads by default; `v0.2.0-alpha` and `v0.1.0-alpha` stay selectable in the console and on the site.
 - **Documentation & Site (`README.md`, `docs/index.html`, `CHANGELOG.md`):** Console readouts, validation tables and the checkpoint selector updated to the measured `v0.3.0-alpha` figures, including the CPU latency measurement (`93.1 ms` per `960px` frame) used because the CUDA driver was unavailable on the release host.
 
