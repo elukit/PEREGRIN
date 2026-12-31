@@ -17,6 +17,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Default Weights (`configs/default.yaml`, `dashboard/app.py`):** `models/peregrin_v0.3-alpha.pt` now loads by default; `v0.2.0-alpha` and `v0.1.0-alpha` stay selectable in the console and on the site.
 - **Documentation & Site (`README.md`, `docs/index.html`, `CHANGELOG.md`):** Console readouts, validation tables and the checkpoint selector updated to the measured `v0.3.0-alpha` figures, including the CPU latency measurement (`93.1 ms` per `960px` frame) used because the CUDA driver was unavailable on the release host.
 
+### Fixed
+- **Console Checkpoint Selector (`dashboard/app.py`):** The sidebar weights dropdown now lists bare checkpoint file names (`peregrin_v0.3-alpha.pt`, `peregrin_v0.2-alpha.pt`, `peregrin_v0.1-alpha.pt`) instead of absolute host paths, so the console no longer exposes the operator's local directory layout. Selection still resolves to the full path internally, and the console stops with a clear message when `models/` contains no checkpoints.
+
 ### Known Trade-off
 - **Overall `mAP50` regressed (`0.851` → `0.834`):** Bird recall fell `0.644` → `0.563` and missile recall `0.807` → `0.747` in exchange for the drone-class gains above. `v0.2.0-alpha` remains shipped as the higher-overall-`mAP` alternative.
 

@@ -238,27 +238,36 @@ if LOGO_PATH.exists():
     st.sidebar.image(str(LOGO_PATH), width=136)
 st.sidebar.header("Model & Sensor Configuration")
 models_dir = ROOT_DIR / "models"
-available_weights = (
-    [str(p) for p in sorted(models_dir.glob("*.pt"))] if models_dir.exists() else []
-)
 CONFIG_PATH = ROOT_DIR / "configs/default.yaml"
 with open(CONFIG_PATH, "r", encoding="utf-8") as f:
     cfg = yaml.safe_load(f)
 
-configured_weight = str(ROOT_DIR / cfg["model"]["weights"])
-default_weight = (
-    configured_weight
-    if Path(configured_weight).exists()
-    else (available_weights[0] if available_weights else configured_weight)
+# label -> path. The sidebar only ever shows the bare checkpoint file name, so
+# the console never exposes the host's absolute directory layout.
+weight_options = (
+    {p.name: p for p in sorted(models_dir.glob("*.pt")) if p.is_file()}
+    if models_dir.exists()
+    else {}
 )
-if default_weight not in available_weights:
-    available_weights.insert(0, default_weight)
 
-selected_weight = st.sidebar.selectbox(
+configured_path = ROOT_DIR / cfg["model"]["weights"]
+default_name = configured_path.name if configured_path.is_file() else None
+if default_name is None:
+    default_name = next(iter(weight_options), None)
+elif default_name not in weight_options:
+    weight_options[default_name] = configured_path
+
+if default_name is None:
+    st.sidebar.error("No model weights found in models/.")
+    st.stop()
+
+weight_names = sorted(weight_options)
+selected_name = st.sidebar.selectbox(
     "Model Weights",
-    available_weights,
-    index=available_weights.index(default_weight),
+    weight_names,
+    index=weight_names.index(default_name),
 )
+selected_weight = str(weight_options[selected_name])
 conf_thresh = st.sidebar.slider("Confidence Threshold", 0.10, 0.90, 0.30, 0.05)
 mode = st.sidebar.radio("Input Source", ["Image Upload", "Video File", "Live Webcam"])
 st.sidebar.markdown(threat_legend_html(), unsafe_allow_html=True)
